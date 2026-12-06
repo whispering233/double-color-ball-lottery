@@ -10,11 +10,15 @@
     "data:update": "node scripts/fetch/update.mjs",
     "data:rebuild": "node scripts/fetch/rebuild.mjs",
     "data:verify": "node scripts/verify/verify.mjs",
-    "data:verify:selftest": "node scripts/verify/selftest.mjs"
+    "data:verify:selftest": "node scripts/verify/selftest.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
     "astro": "^7.4.14",
     "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
