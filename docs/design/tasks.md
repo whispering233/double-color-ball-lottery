@@ -4,18 +4,6 @@
 
 并行约束：`改动范围` 无交集且依赖全部完成才可并行；`src/styles/` 共享样式层只由 T11 改，其余卡片把样式放在各自视图目录内。
 
-## T01 仓库骨架与构建链路
-
-- **目标**：`pnpm build` 产出可被任意静态服务器托管的 `dist/`，五个路由可访问，`BASE_PATH` 注入生效。
-- **改动范围**：`package.json`、`pnpm-lock.yaml`、`astro.config.*`、`tsconfig.json`、`.gitignore`、`src/pages/**`（外壳与五个空路由）、`src/styles/tokens.css`、`src/styles/layout.css`、`.github/workflows/deploy.yml`、`README.md`。不改数据抓取与指标逻辑。
-- **依赖**：无
-- **验收**：
-  1. `pnpm build` 退出码 0，`dist/` 中存在五个路由的 HTML。
-  2. `BASE_PATH=/repo/ pnpm build` 后，`dist/` 内不出现以裸 `/` 开头的内链或资源引用。
-  3. `dist/` 中不存在 `_headers`、`_redirects`、Functions 目录。
-- **回滚**：`git revert <sha>`
-- **参考**：`docs/design/architecture.md`、`docs/design/build.md`
-
 ## T02 数据抓取与全量落盘
 
 - **目标**：`pnpm data:rebuild` 生成 `data/draws.json`（3537 期全字段 + `meta`）；`pnpm data:update` 增量更新且不破坏已有数据。
@@ -57,7 +45,7 @@
 
 - **目标**：首页展示最新一期完整信息与最近 30 期列表，移动端无溢出。
 - **改动范围**：`src/pages/index.astro`、`src/views/result/**`。不改共享样式层。
-- **依赖**：T01、T04
+- **依赖**：T04
 - **验收**：
   1. 375 px 宽度下页面 `scrollWidth === clientWidth`。
   2. 资金字段为 `null` 时显示「—」，并以 fixture 断言不出现 0。
@@ -70,7 +58,7 @@
 
 - **目标**：`/trends` 展示 30/50/100 期号码网格，遗漏回填与全量历史一致。
 - **改动范围**：`src/pages/trends.astro`、`src/views/grid/**`。不改共享样式层。
-- **依赖**：T01、T04
+- **依赖**：T04
 - **验收**：
   1. 49 列齐备，行首列贴左、表头贴顶同时生效，无嵌套滚动条。
   2. 任取 3 个格子，遗漏值与用 `data/draws.json` 手算结果一致。
@@ -83,7 +71,7 @@
 
 - **目标**：`/stats` 展示 5 张图与 2 张表，窗口切换（30/50/100/全部）数据正确。
 - **改动范围**：`src/pages/stats.astro`、`src/views/charts/**`、`tests/charts/**`。不改共享样式层。
-- **依赖**：T01、T04、T06
+- **依赖**：T04、T06
 - **验收**：
   1. 5 图 2 表齐全；窗口切换后图表实例销毁重建，数据与当前窗口一致。
   2. 资金图仅使用 `partial === false` 的期次，起点标注 2005001。
@@ -96,7 +84,7 @@
 
 - **目标**：`/predict` 按选定策略与窗口生成 N 注，同种子可复现。
 - **改动范围**：`src/pages/predict.astro`、`src/views/predict/**`、`src/lib/predict/strategies/**`、`src/lib/predict/rng*`。
-- **依赖**：T01、T04
+- **依赖**：T04
 - **验收**：
   1. 同一 `seed` 两次生成逐球一致；换 `seed` 后号码变化。
   2. 五种策略各生成 1 注，号码结构合法（6 红升序互异、蓝球 1–16）。
@@ -120,7 +108,7 @@
 
 - **目标**：`/about` 展示数据来源、更新时间、口径入口、缺失语义与免责声明。
 - **改动范围**：`src/pages/about.astro`、`src/views/about/**`。
-- **依赖**：T01、T02
+- **依赖**：T02
 - **验收**：
   1. 页面显示 `meta.source`、`fetchedAt`、`lastIssue`、`count`、`schemaVersion`，与数据文件一致。
   2. 页面内无硬编码日期（用搜索断言）。
@@ -144,7 +132,7 @@
 
 - **目标**：push 到 `main` 自动发布到 GitHub Pages；本地数据更新链路可跑通。
 - **改动范围**：`.github/workflows/**`（`release.yml` 除外）、`README.md`。不改 `src/`。
-- **依赖**：T01、T02、T03
+- **依赖**：T02、T03
 - **验收**：
   1. 仓库公开且 Pages 已启用；一次 push 后站点 URL 可访问五个路由。
   2. `deploy.yml` 注入 `BASE_PATH=/<repo>/`，构建产物与本地一致。

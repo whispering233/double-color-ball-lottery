@@ -1,0 +1,58 @@
+---
+import '../styles/tokens.css';
+import '../styles/layout.css';
+
+interface Props {
+  title: string;
+  tab: 'index' | 'trends' | 'stats' | 'predict' | 'about';
+}
+
+const { title, tab } = Astro.props;
+
+// BASE_URL 由 astro.config 的 base 生成；GitHub Pages 项目站点会带 /<repo>/ 前缀
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const tabs = [
+  { key: 'index', href: base, label: '开奖' },
+  { key: 'trends', href: `${base}trends/`, label: '走势' },
+  { key: 'stats', href: `${base}stats/`, label: '统计' },
+  { key: 'predict', href: `${base}predict/`, label: '预测' },
+  { key: 'about', href: `${base}about/`, label: '关于' },
+] as const;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="双色球历史数据、统计与预测实验" />
+    <title>{title} · 双色球数据站</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>{title}</h1>
+    </header>
+    <main class="app-main">
+      <slot />
+    </main>
+    <nav class="tabbar" aria-label="主导航">
+      {
+        tabs.map((t) => (
+          <a
+            href={t.href}
+            class={t.key === tab ? 'tab tab--active' : 'tab'}
+            aria-current={t.key === tab ? 'page' : undefined}
+          >
+            {t.label}
+          </a>
+        ))
+      }
+    </nav>
+  </body>
+</html>

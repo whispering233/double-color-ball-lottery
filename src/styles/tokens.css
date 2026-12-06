@@ -1,0 +1,62 @@
+/* 设计 token：颜色、间距、字号、圆角、层级。
+   仅此文件定义具体色值，其余样式一律引用变量。 */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f4;
+  --fg: #16181d;
+  --fg-muted: #5b6270;
+  --border: #dfe3ea;
+  --accent: #1f5fbf;
+  --accent-fg: #ffffff;
+
+  /* 双色球球色：红球与蓝球，附带文字对比色 */
+  --ball-red: #d1343a;
+  --ball-red-fg: #ffffff;
+  --ball-blue: #1f5fbf;
+  --ball-blue-fg: #ffffff;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-num: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+
+  --tabbar-h: 56px;
+  --z-header: 10;
+  --z-tabbar: 20;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101318;
+    --surface: #191d24;
+    --surface-2: #232830;
+    --fg: #e8eaee;
+    --fg-muted: #9aa3b2;
+    --border: #2f3540;
+    --accent: #6ea8ff;
+    --accent-fg: #0d1116;
+
+    --ball-red: #e05a5f;
+    --ball-red-fg: #1a0c0d;
+    --ball-blue: #6ea8ff;
+    --ball-blue-fg: #0d1116;
+  }
+}
