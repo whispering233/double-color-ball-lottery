@@ -1,10 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import TrendGrid from '../views/grid/TrendGrid';
+import { buildGridRows, GRID_ROW_LIMIT } from '../views/grid/model';
+import type { GridDraw } from '../views/grid/model';
+import drawsFile from '../../data/draws.json';
+
+// 遗漏以全量历史为基准，构建期一次算好缺失矩阵；窗口只决定展示多少行。
+// 数据为构建输入（与 scripts/build/prepare-data.mjs 同源），不会进入客户端包。
+const rows = buildGridRows((drawsFile as { draws: GridDraw[] }).draws, GRID_ROW_LIMIT);
 ---
 
 <Base title="走势" tab="trends">
   <section class="card">
     <h2>号码走势</h2>
-    <p>走势网格尚未接入。</p>
+    <TrendGrid rows={rows} client:load />
   </section>
 </Base>
