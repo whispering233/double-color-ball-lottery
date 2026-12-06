@@ -11,7 +11,8 @@
     "data:rebuild": "node scripts/fetch/rebuild.mjs",
     "data:verify": "node scripts/verify/verify.mjs",
     "data:verify:selftest": "node scripts/verify/selftest.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prebuild": "node scripts/build/prepare-data.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
