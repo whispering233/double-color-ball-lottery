@@ -1,0 +1,265 @@
+/* 统计视图样式：图表颜色只引用 tokens.css 的 CSS 变量，深浅色自动跟随。
+   页面不出现横向溢出：SVG 宽度 100%，表格放在自己的横向滚动容器里。 */
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.stats-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stats-windows {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.stats-window {
+  min-width: 60px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.stats-window--active {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.stats-summary {
+  flex: 1 1 220px;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.stats-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.chart-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.stats > .chart-figure:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.chart-caption {
+  margin: 0;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.chart-summary {
+  margin: var(--space-1) 0 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.chart-plot {
+  min-width: 0;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* SVG 内的文字与线条：颜色全部来自 CSS 变量 */
+.chart-grid-line {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-axis-line {
+  stroke: var(--fg-muted);
+  stroke-width: 1;
+}
+
+.chart-tick-text {
+  fill: var(--fg-muted);
+  font-family: var(--font-num);
+  font-size: 10px;
+}
+
+.chart-note-text {
+  fill: var(--fg-muted);
+  font-size: 10px;
+}
+
+.chart-bar {
+  fill: var(--accent);
+}
+
+.chart-bars--red .chart-bar {
+  fill: var(--ball-red);
+}
+
+.chart-bars--blue .chart-bar {
+  fill: var(--ball-blue);
+}
+
+.chart-bars--accent .chart-bar {
+  fill: var(--accent);
+}
+
+.chart-ref-line {
+  stroke: var(--fg-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.chart-ref-text {
+  fill: var(--fg-muted);
+  font-size: 10px;
+}
+
+.chart-line {
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-line--sales {
+  stroke: var(--accent);
+}
+
+.chart-line--pool {
+  stroke: var(--ball-red);
+}
+
+.chart-dot--sales {
+  fill: var(--accent);
+}
+
+.chart-dot--pool {
+  fill: var(--ball-red);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.chart-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.chart-swatch--pool {
+  background: var(--ball-red);
+}
+
+.chart-details {
+  font-size: var(--text-sm);
+}
+
+.chart-details summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* 表格自带横向滚动容器，保证 375 px 下页面本身不横向溢出 */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 6px var(--space-2);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.stats-table thead th {
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+
+.stats-table tbody th {
+  font-weight: 500;
+}
+
+.table-caption {
+  padding: 0 0 var(--space-2);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.ball-tag {
+  font-weight: 600;
+}
+
+.ball-tag--red {
+  color: var(--ball-red);
+}
+
+.ball-tag--blue {
+  color: var(--ball-blue);
+}
