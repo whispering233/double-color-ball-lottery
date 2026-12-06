@@ -4,24 +4,11 @@
 
 并行约束：`改动范围` 无交集且依赖全部完成才可并行；`src/styles/` 共享样式层只由 T11 改，其余卡片把样式放在各自视图目录内。
 
-## T02 数据抓取与全量落盘
-
-- **目标**：`pnpm data:rebuild` 生成 `data/draws.json`（3537 期全字段 + `meta`）；`pnpm data:update` 增量更新且不破坏已有数据。
-- **改动范围**：`scripts/fetch/**`、`data/draws.json`。不改页面、不改指标。
-- **依赖**：无
-- **验收**：
-  1. 生成数据 3537 条，`meta.count` 与数组长度一致，`firstIssue=2003001`、`lastIssue` 为最新期号。
-  2. 连续运行两次，`data/draws.json` 字节完全一致（期号集合与内容格式化均幂等）。
-  3. 文件体积 ≤ 400 KB，gzip 后 ≤ 100 KB。
-  4. 抓取失败时不写入、不截断已有文件（构造一次假失败验证）。
-- **回滚**：`git revert <sha>`；数据提交可单独 revert
-- **参考**：`docs/design/10-data-pipeline.md`、`docs/db/10-db-draws.md`、`docs/api/00-api-index.md`
-
 ## T03 数据校验与快照比对
 
 - **目标**：`pnpm data:verify` 输出校验报告，任一不变量或比对失败时退出码非 0。
 - **改动范围**：`scripts/verify/**`。不改数据文件本身。
-- **依赖**：T02
+- **依赖**：无
 - **验收**：
   1. 七条不变量各构造一条反例，全部被拦下并报出期号。
   2. 与 `data/reference/ssq_history.csv` 比对覆盖 3422 期，报告显示 0 处不符。
@@ -33,7 +20,7 @@
 
 - **目标**：17 项号码指标以纯函数实现并有单元测试覆盖，边界值明确。
 - **改动范围**：`src/lib/indicators/**`、`tests/indicators/**`。不改视图与样式。
-- **依赖**：T02
+- **依赖**：无
 - **验收**：
   1. `pnpm test` 全绿，每个指标至少 1 条断言。
   2. 边界用例：和值 21 与 183、跨度 5 与 32、AC 值 0 与 10 均被覆盖。
@@ -108,7 +95,7 @@
 
 - **目标**：`/about` 展示数据来源、更新时间、口径入口、缺失语义与免责声明。
 - **改动范围**：`src/pages/about.astro`、`src/views/about/**`。
-- **依赖**：T02
+- **依赖**：无
 - **验收**：
   1. 页面显示 `meta.source`、`fetchedAt`、`lastIssue`、`count`、`schemaVersion`，与数据文件一致。
   2. 页面内无硬编码日期（用搜索断言）。
@@ -132,7 +119,7 @@
 
 - **目标**：push 到 `main` 自动发布到 GitHub Pages；本地数据更新链路可跑通。
 - **改动范围**：`.github/workflows/**`（`release.yml` 除外）、`README.md`。不改 `src/`。
-- **依赖**：T02、T03
+- **依赖**：T03
 - **验收**：
   1. 仓库公开且 Pages 已启用；一次 push 后站点 URL 可访问五个路由。
   2. `deploy.yml` 注入 `BASE_PATH=/<repo>/`，构建产物与本地一致。

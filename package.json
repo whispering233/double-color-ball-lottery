@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "data:update": "node scripts/fetch/update.mjs",
+    "data:rebuild": "node scripts/fetch/rebuild.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
