@@ -123,3 +123,10 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 折叠标题（等价数据表等）沿用 44px 触控目标 */
+summary {
+  min-height: 44px;
+  padding-block: 11px;
+  cursor: pointer;
+}
