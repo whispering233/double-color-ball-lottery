@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "data:update": "node scripts/fetch/update.mjs",
-    "data:rebuild": "node scripts/fetch/rebuild.mjs"
+    "data:rebuild": "node scripts/fetch/rebuild.mjs",
+    "data:verify": "node scripts/verify/verify.mjs",
+    "data:verify:selftest": "node scripts/verify/selftest.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
