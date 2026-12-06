@@ -1,0 +1,161 @@
+---
+import { manifestInfo } from '../../lib/draws';
+import './about.css';
+
+// data/draws.json 的 meta.source；DataManifest 只暴露数值型清单字段，故此处常量与数据文件保持同名值。
+const dataSource = 'm.zhcw.com';
+
+// 展示值全部来自构建期清单（src/lib/draws/generated.ts），不在页面硬编码。
+const dataFields = [
+  {
+    field: 'source',
+    label: '数据来源',
+    value: dataSource,
+    href: `https://${dataSource}`,
+  },
+  { field: 'fetchedAt', label: '抓取时间（UTC）', value: manifestInfo.fetchedAt },
+  { field: 'lastIssue', label: '最新期号', value: manifestInfo.lastIssue },
+  { field: 'count', label: '记录期数', value: manifestInfo.count, unit: '期' },
+  {
+    field: 'schemaVersion',
+    label: '数据 schema 版本',
+    value: manifestInfo.schemaVersion,
+  },
+  { field: 'version', label: '数据版本（校验前缀）', value: manifestInfo.version },
+];
+
+// 指标口径逐条抄自 docs/design/20-frontend.md「指标口径（唯一事实定义）」，不在此另立口径。
+const metricGroups = [
+  {
+    title: '号码结构',
+    metrics: [
+      { name: '和值', definition: '6 个红球之和' },
+      { name: '跨度', definition: '最大红球 − 最小红球' },
+      { name: 'AC 值', definition: '6 球两两差值去重个数 − 5' },
+      { name: '奇偶比', definition: '红球奇数个数 : 偶数个数' },
+      { name: '大小比', definition: '红球 ≤ 16 个数 : ≥ 17 个数' },
+      { name: '三区比', definition: '1–11 / 12–22 / 23–33 各区个数' },
+      { name: '012 路', definition: '红球除以 3 余 0/1/2 的个数' },
+      {
+        name: '质合比',
+        definition: '质数（2,3,5,7,11,13,17,19,23,29,31）个数 : 其余',
+      },
+      { name: '尾数和', definition: '各红球个位数字之和' },
+      { name: '连号对数', definition: '排序后相邻两球差为 1 的对数' },
+    ],
+  },
+  {
+    title: '与上期的关系',
+    metrics: [
+      { name: '重号数', definition: '本期红球与上期红球交集个数' },
+      { name: '边号数', definition: '本期红球中与上期任一红球相差 1 的个数' },
+    ],
+  },
+  {
+    title: '出现与遗漏',
+    metrics: [
+      { name: '频率', definition: '窗口内出现次数' },
+      { name: '遗漏', definition: '自最近一次出现以来经过的期数（当期为 0）' },
+    ],
+    note: '遗漏另按窗口统计：平均遗漏 = (N − c) / max(c, 1)，N 为窗口期数、c 为出现次数；最大遗漏为窗口内最长连续未出现期数。欲出机率 = 当前遗漏 ÷ 平均遗漏，是比值而不是概率。所有指标都在当前窗口内计算。',
+  },
+];
+
+// 缺失语义取自 docs/db/10-db-draws.md「缺失语义」；期号是数据口径，不是日期。
+const missingRange = '2003001–2004122';
+const missingCount = 211;
+const completeFromIssue = '2005001';
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const statsHref = `${base}stats/`;
+
+const disclaimers = [
+  '本站为个人学习与实验项目，与任何官方机构无关。',
+  '双色球开奖号码独立随机，任何选号方法或预测都无法提高中奖概率。',
+  '数据以中国福利彩票官方公告为准，本站数据仅供参考。',
+  '本站内容不构成任何投注建议。',
+];
+---
+
+<div class="about-page">
+  <section class="card" aria-labelledby="about-data-title">
+    <h2 id="about-data-title">数据来源</h2>
+    <p>
+      开奖记录抓取自中彩网移动端数据接口，构建期写入静态数据文件，页面不发起实时抓取。
+    </p>
+    <dl class="data-list">
+      {
+        dataFields.map((item) => (
+          <div class="data-row">
+            <dt>{item.label}</dt>
+            <dd>
+              {item.href === undefined ? (
+                <span class="data-value num" data-field={item.field}>
+                  {item.value}
+                </span>
+              ) : (
+                <a href={item.href} data-field={item.field}>
+                  {item.value}
+                </a>
+              )}
+              {item.unit !== undefined && (
+                <span class="data-unit">{item.unit}</span>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="about-note">
+      期号为 7 位 <span class="num">YYYYNNN</span>（年份 + 当年序号），日期为该期开奖日。
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="about-metrics-title">
+    <h2 id="about-metrics-title">指标口径</h2>
+    <p>
+      下列指标定义与统计视图一致，可在<a href={statsHref}>统计</a>中查看实际分布。
+    </p>
+    {
+      metricGroups.map((group) => (
+        <div class="metric-group">
+          <h3>{group.title}</h3>
+          <dl class="metric-list">
+            {group.metrics.map((metric) => (
+              <div class="metric">
+                <dt>{metric.name}</dt>
+                <dd>{metric.definition}</dd>
+              </div>
+            ))}
+          </dl>
+          {group.note !== undefined && <p class="about-note">{group.note}</p>}
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="card" aria-labelledby="about-missing-title">
+    <h2 id="about-missing-title">缺失语义</h2>
+    <ul class="about-list">
+      <li>
+        <span class="num">{missingRange}</span> 共 <span class="num">{missingCount}</span> 期，销售额、奖池与奖级数据源站缺失；归一化时置为 <code>null</code>，并标记该期为不完整记录。
+      </li>
+      <li>
+        资金与奖级相关图表、统计只使用完整期次，起点为 <span class="num"
+          >{completeFromIssue}</span
+        >。
+      </li>
+      <li>
+        <code>null</code> 不等于 0：缺失字段显示「—」，不显示 0；0 是合法的金额与注数，不能当作缺失。
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="about-disclaimer-title">
+    <h2 id="about-disclaimer-title">免责声明</h2>
+    <ul class="about-list">
+      {disclaimers.map((text) => <li>{text}</li>)}
+    </ul>
+  </section>
+</div>

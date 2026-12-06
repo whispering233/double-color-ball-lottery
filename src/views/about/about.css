@@ -1,0 +1,105 @@
+/* 关于页：数据清单、指标口径与免责声明的局部样式。 */
+
+.about-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.data-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.data-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.data-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.data-row dt {
+  flex: 0 0 auto;
+  min-width: 8em;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.data-row dd {
+  flex: 1 1 auto;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.data-value {
+  font-family: var(--font-num);
+}
+
+.data-unit {
+  margin-inline-start: var(--space-1);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.metric-group + .metric-group {
+  margin-top: var(--space-4);
+}
+
+.metric-group h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.metric-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.metric {
+  display: grid;
+  grid-template-columns: minmax(5em, max-content) 1fr;
+  gap: var(--space-1) var(--space-3);
+}
+
+.metric dt {
+  font-weight: 600;
+}
+
+.metric dd {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.about-note {
+  margin: var(--space-3) 0 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.about-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.about-list li {
+  color: var(--fg-muted);
+}
+
+.about-list code {
+  padding: 0 var(--space-1);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-num);
+  font-size: var(--text-sm);
+}
