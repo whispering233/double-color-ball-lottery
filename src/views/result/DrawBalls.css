@@ -1,0 +1,51 @@
+/* 号码球：尺寸由 .balls--large / .balls--compact 通过变量切换。 */
+
+.balls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.balls--large {
+  --ball-size: 38px;
+  --ball-font: var(--text-lg);
+}
+
+.balls--compact {
+  --ball-size: 26px;
+  --ball-font: var(--text-sm);
+}
+
+.balls__group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.balls__label {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ball-size);
+  height: var(--ball-size);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-num);
+  font-size: var(--ball-font);
+  font-weight: 600;
+}
+
+.ball--red {
+  background: var(--ball-red);
+  color: var(--ball-red-fg);
+}
+
+.ball--blue {
+  background: var(--ball-blue);
+  color: var(--ball-blue-fg);
+}

@@ -1,0 +1,42 @@
+/* 奖级明细表：三列，窄屏下靠右列自动换行不撑破容器。 */
+
+.prize-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prize-table th,
+.prize-table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.prize-table thead th {
+  color: var(--fg-muted);
+  font-weight: 400;
+}
+
+.prize-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prize-table th:last-child,
+.prize-table td:last-child {
+  text-align: right;
+}
+
+.prize-table tbody tr:last-child th,
+.prize-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prize-missing {
+  margin: 0;
+  padding: var(--space-2) 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}

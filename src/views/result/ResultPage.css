@@ -1,0 +1,18 @@
+/* 开奖页页面级排布：数据状态条、区块间距、缺失说明。 */
+
+.result-status {
+  /* 吸顶基线对齐 .app-header：其高度为 max(48px, 内容 43px + 安全区) */
+  position: sticky;
+  top: max(48px, calc(43px + env(safe-area-inset-top)));
+  z-index: 5;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.result-note {
+  margin: var(--space-4) 0 0;
+}

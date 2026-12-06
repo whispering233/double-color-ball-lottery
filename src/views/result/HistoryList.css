@@ -1,0 +1,117 @@
+/* 历史列表：每行一个 details，摘要行最小 44px 命中区。 */
+
+.history {
+  margin-top: var(--space-4);
+}
+
+.history__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history__row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.history__summary {
+  display: grid;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.history__summary::-webkit-details-marker {
+  display: none;
+}
+
+.history__summary::after {
+  content: '查看奖级明细';
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.history__row[open] .history__summary::after {
+  content: '收起奖级明细';
+}
+
+.history__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.history__issue {
+  font-weight: 600;
+}
+
+.history__date {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.history__sales {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.history__detail {
+  padding: 0 var(--space-3) var(--space-3);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-2);
+}
+
+.history__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.history__meta-item {
+  white-space: nowrap;
+}
+
+.history__actions {
+  margin-top: var(--space-3);
+}
+
+.history__more {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.history__more:disabled {
+  color: var(--fg-muted);
+  cursor: progress;
+}
+
+.history__error {
+  margin: 0 0 var(--space-2);
+  color: var(--ball-red);
+  font-size: var(--text-sm);
+}
+
+.history__exhausted {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
