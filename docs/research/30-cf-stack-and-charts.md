@@ -112,3 +112,9 @@
 1. 用 3 地以上探测（如 itdog/boce）实测 `*.pages.dev` 与自有域名 + Cloudflare 代理的可用性，形成基线截图。
 2. 本地 `vite build` + `gzip -c` 实测 Chart.js 树摇产物与 LayerChart 真实体积，替换本文估算值。
 3. 抓取目标数据源，实测 3600 期 JSON 的真实字节数与 gzip 后大小，校准第二节估算。
+
+## 后续更正（2026-12-07，实测）
+
+本文第三节「Chart.js 树摇后约 20–28 KB gzip」的估算**不成立**。实际构建测量（chart.js 4.6.2，只注册 BarController/BarElement/LineController/LineElement/PointElement/CategoryScale/LinearScale）：**149,659 B 原始 / 52,328 B gzip**；加入 Tooltip 后 165,616 B / 57,294 B。
+
+因此统计视图的实现改为**手写内联 SVG**（无图表库运行时，预计 10–15 KB gzip），5 张简单图表不值得付出 5 倍于应用本体的体积。Chart.js 在需要强交互（缩放、联动）时才值得重新评估。
