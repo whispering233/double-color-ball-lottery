@@ -22,6 +22,7 @@
 | [design/build.md](design/build.md) | 本地开发、构建、部署（GitHub Pages 先行，Cloudflare 远期） |
 | [design/test.md](design/test.md) | 指标单测、回测确定性、数据校验、页面手测清单 |
 | [design/backlog.md](design/backlog.md) | 候选开发项（不进当前排期） |
+| [design/tasks.md](design/tasks.md) | 当前批次任务卡片 |
 
 ## 数据模型
 
