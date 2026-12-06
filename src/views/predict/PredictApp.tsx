@@ -60,6 +60,12 @@ export default function PredictApp({ draws, seed }: Props) {
   const [allDraws, setAllDraws] = useState<RedBlueDraw[] | null>(null);
   const [allDrawsFailed, setAllDrawsFailed] = useState(false);
   const [copyHint, setCopyHint] = useState('');
+  // SSR 阶段无法读查询串，先渲染占位，避免闪现与地址栏不一致的默认号码
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // 服务端渲染时没有 location，挂载后再按查询串覆盖
   useEffect(() => {
@@ -200,6 +206,14 @@ export default function PredictApp({ draws, seed }: Props) {
       );
     }
     return renderTickets();
+  }
+
+  if (!mounted) {
+    return (
+      <div class="predict">
+        <p class="predict__notice">正在按地址栏参数准备号码…</p>
+      </div>
+    );
   }
 
   return (
