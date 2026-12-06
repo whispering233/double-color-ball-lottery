@@ -9,8 +9,9 @@ import { oddEvenRatio, sliceWindow, spanOf, sumOf, zoneRatio } from '../../lib/i
 import { SEED_MAX, SEED_MIN, freshSeed, normalizeSeed } from '../../lib/predict/rng';
 import { STRATEGIES, STRATEGY_CODES, generateTickets, seriesOf } from '../../lib/predict/strategies';
 import type { RedBlueDraw, StrategyCode, Ticket } from '../../lib/predict/strategies/types';
-import { DEFAULT_WINDOW, WINDOW_SIZES, parseParams, serializeParams } from './params';
+import { DEFAULT_WINDOW, WINDOW_SIZES, parseParams, serializeParams, windowLabel } from './params';
 import type { PredictParams, WindowSize } from './params';
+import BacktestPanel from './BacktestPanel';
 import './predict.css';
 
 interface Props {
@@ -25,10 +26,6 @@ const COUNT_OPTIONS = Array.from({ length: 10 }, (_, index) => index + 1);
 
 function pad(value: number): string {
   return String(value).padStart(2, '0');
-}
-
-function windowLabel(size: WindowSize): string {
-  return size === 'all' ? '全部历史' : `最近 ${size} 期`;
 }
 
 function windowFromValue(value: string): WindowSize {
@@ -304,6 +301,14 @@ export default function PredictApp({ draws, seed }: Props) {
           号码由确定性随机源按所选策略生成，仅作策略对照实验，不构成投注建议。
         </p>
       </div>
+
+      <BacktestPanel
+        seed={params.seed}
+        window={params.window}
+        strategies={params.strategies}
+        ticketsPerPeriod={count}
+        inlineDraws={draws}
+      />
     </div>
   );
 }

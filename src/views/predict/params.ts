@@ -18,6 +18,11 @@ export const DEFAULT_WINDOW: WindowSize = 30;
 /** 查询串总长上限，超出整体回退缺省值 */
 export const MAX_QUERY_LENGTH = 200;
 
+/** 窗口的界面文案 */
+export function windowLabel(size: WindowSize): string {
+  return size === 'all' ? '全部历史' : `最近 ${size} 期`;
+}
+
 export interface PredictParams {
   window: WindowSize;
   strategies: StrategyCode[];
