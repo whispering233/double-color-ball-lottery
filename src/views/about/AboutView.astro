@@ -2,8 +2,8 @@
 import { manifestInfo } from '../../lib/draws';
 import './about.css';
 
-// data/draws.json 的 meta.source；DataManifest 只暴露数值型清单字段，故此处常量与数据文件保持同名值。
-const dataSource = 'm.zhcw.com';
+// data/draws.json 的 meta.source，经构建期清单透传。
+const dataSource = manifestInfo.source;
 
 // 展示值全部来自构建期清单（src/lib/draws/generated.ts），不在页面硬编码。
 const dataFields = [

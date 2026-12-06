@@ -14,6 +14,7 @@ export interface Draw {
 
 /** 构建期生成的清单信息 */
 export interface DataManifest {
+  source: string;
   version: string;
   schemaVersion: number;
   count: number;

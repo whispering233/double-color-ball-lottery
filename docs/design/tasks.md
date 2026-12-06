@@ -67,23 +67,11 @@
 - **回滚**：`git revert <sha>`
 - **参考**：`docs/design/30-predictor.md` 回测协议
 
-## T10 关于页
-
-- **目标**：`/about` 展示数据来源、更新时间、口径入口、缺失语义与免责声明。
-- **改动范围**：`src/pages/about.astro`、`src/views/about/**`。
-- **依赖**：无
-- **验收**：
-  1. 页面显示 `meta.source`、`fetchedAt`、`lastIssue`、`count`、`schemaVersion`，与数据文件一致。
-  2. 页面内无硬编码日期（用搜索断言）。
-  3. 含缺失语义（2003001–2004122）与免责声明。
-- **回滚**：`git revert <sha>`
-- **参考**：`docs/design/00-master-design.md`、`docs/db/10-db-draws.md`
-
 ## T11 移动端与可访问性收口
 
 - **目标**：五视图在 375/768 px、深色模式、键盘操作下通过手测清单。
 - **改动范围**：`src/styles/**`（共享层）、各视图的语义属性。不新增功能。
-- **依赖**：T05、T06、T07、T08、T09、T10
+- **依赖**：T05、T06、T07、T08、T09
 - **验收**：
   1. `docs/design/test.md` 手测清单 10 项全部通过，逐项记录结果。
   2. 正文对比度 ≥ 4.5:1，交互元素焦点环可见。

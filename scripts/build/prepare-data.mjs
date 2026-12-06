@@ -23,6 +23,7 @@ if (!Array.isArray(data.draws) || data.meta?.count !== data.draws.length) {
 }
 
 const manifest = {
+  source: data.meta.source,
   version: String(data.meta.checksum).slice(0, 8),
   schemaVersion: data.meta.schemaVersion,
   count: data.meta.count,
@@ -38,9 +39,11 @@ const latest = data.draws.slice(-LATEST_COUNT);
 const generated = [
   '// 由 scripts/build/prepare-data.mjs 生成，请勿手工编辑。',
   '// 全量数据见 public/data/draws.json，页面按需加载。',
-  `export const manifest = ${JSON.stringify(manifest, null, 2)} as const;`,
+  "import type { DataManifest, Draw } from './types';",
   '',
-  `export const latestDraws = ${JSON.stringify(latest)};`,
+  `export const manifest: DataManifest = ${JSON.stringify(manifest, null, 2)};`,
+  '',
+  `export const latestDraws: Draw[] = ${JSON.stringify(latest)};`,
   '',
 ].join('\n');
 
