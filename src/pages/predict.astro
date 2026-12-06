@@ -1,10 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { latestDraws } from '../lib/draws';
+import { freshSeed } from '../lib/predict/rng';
+import type { RedBlueDraw } from '../lib/predict/strategies/types';
+import PredictApp from '../views/predict/PredictApp.tsx';
+
+// 构建期内联最近 100 期（窗口 30/50/100 够用），「全部」时 island 再按需加载全量数据
+const draws: RedBlueDraw[] = latestDraws.map(({ red, blue }) => ({ red, blue }));
+const seed = freshSeed();
 ---
 
 <Base title="预测" tab="predict">
   <section class="card">
     <h2>预测实验台</h2>
-    <p>策略与回测尚未接入。</p>
+    <PredictApp draws={draws} seed={seed} client:load />
   </section>
 </Base>
