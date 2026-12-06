@@ -1,10 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import StatsApp from '../views/charts/StatsApp';
+import { latestDraws } from '../lib/draws';
+import type { StatsDraw } from '../views/charts/model';
+
+// 首屏只带最近 100 期，且裁掉统计视图不用的字段（奖项明细等）。
+// 窗口选「全部」时由 island 按需 fetch public/data/draws.json。
+const draws: StatsDraw[] = latestDraws.map(({ issue, red, blue, sales, pool, partial }) => ({
+  issue,
+  red,
+  blue,
+  sales,
+  pool,
+  partial,
+}));
 ---
 
 <Base title="统计" tab="stats">
   <section class="card">
     <h2>统计图表</h2>
-    <p>统计视图尚未接入。</p>
+    <StatsApp draws={draws} client:load />
   </section>
 </Base>
