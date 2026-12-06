@@ -202,9 +202,10 @@ export default function BacktestPanel({
         回测对比
       </h3>
       <p class="backtest__intro">
-        {windowLabel(windowSize)}
-        {windowSize === 'all' ? `（扩张窗口，预热 ${EXPANSION_WARMUP} 期）` : ''} · 每期{' '}
-        {ticketsPerPeriod} 注 · 纯随机基线始终参与，其余策略只与它比较。
+        {windowSize === 'all'
+          ? `全部历史（扩张窗口，预热 ${EXPANSION_WARMUP} 期）`
+          : `窗口 ${windowSize} 期`}
+        {" · "}每期 {ticketsPerPeriod} 注 · 纯随机基线始终参与，其余策略只与它比较。
       </p>
       <div class="backtest__actions">
         <button
