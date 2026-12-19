@@ -42,9 +42,10 @@ jobs:
             echo "数据无变化，不提交、不触发构建。"
             exit 0
           fi
-          last_issue=$(node -e "const data = require('./data/draws.json'); process.stdout.write(data.meta.lastIssue);")
+          last_issue=$(node -p "require('./data/draws.json').meta.lastIssue")
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/draws.json
           git commit -m "data: 更新开奖数据至 ${last_issue}"
           git push origin HEAD:main
