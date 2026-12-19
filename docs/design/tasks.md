@@ -16,23 +16,11 @@
 - **回滚**：`git revert <sha>`；Pages 部署可在仓库设置中回退到上一版本
 - **参考**：`docs/design/build.md`
 
-### T16 预测入口页与旧预测清理
-
-- **目标**：`/` 改为预测入口（无动画版：待机态 → 点击 → 加载/计算 → 展示 5 注含第 5 注卦象 → 最新一期一行）；删除旧五策略/回测/旧预测视图与测试；`/predict` 输出静态跳转页到 `/`。
-- **改动范围**：`src/pages/index.astro`、`src/pages/predict.astro`（改为跳转页）、`src/views/prediction/**`、`src/lib/predict/**`（删除）、`src/views/predict/**`（删除）、`tests/predict/**`（删除）、`tests/prediction/**`（新增）。不改 `src/styles/**`。
-- **依赖**：无
-- **验收**：
-  1. `pnpm build` 通过；`/` 首屏为待机态（不自动出号、不预生成结果）；点击「开始预测」（必要时加载全量数据）后展示 5 注：注名依次为全时段/近75%/近50%/近25%/周易卦数，号码合法，第 5 注显示文王卦序卦名与 6 爻；最下方紧凑展示最新一期开奖并链接 `/history`。
-  2. 数据加载失败显示错误与重试且不生成结果；重复点击被忽略；`pnpm test` 全绿且旧预测/回测/seed/旧查询串相关测试与源码不再存在。
-  3. `/predict` 产出静态跳转页指向 `/`（带 `BASE_PATH` 前缀）；`BASE_PATH=/repo/` 构建下链接正确；预测页不读取任何查询串参数。
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：`docs/design/20-frontend.md`「视图一：预测」、`docs/design/30-predictor.md`、`docs/design/test.md`「手测清单」第 4–5、7、12 条
-
 ### T17 预测动画
 
 - **目标**：在预测入口接入赛博中华风预测动画：SVG 摇奖机/后天八卦盘/文王序 64 卦环/6 爻 + Canvas 2D 球群伪物理 + DOM/SVG WAAPI 分镜；提供跳过、`prefers-reduced-motion`、离屏/切页暂停与终态 `aria-live` 播报。
 - **改动范围**：`src/views/prediction/**`、`tests/prediction/**`。不改 `src/styles/**`、不改其他视图与预测算法库。
-- **依赖**：T16
+- **依赖**：无
 - **验收**：
   1. `pnpm test` 全绿；新增动画计划纯函数用例覆盖阶段顺序与 5–7 秒总时长、跳过与 reduced-motion 终态一致、状态机与重复触发忽略。
   2. 手测：点击「开始预测」约 5–7 秒完成混球 → 第 1–4 注 → 第 5 注定格第 x 卦与 6 爻 → 定格；「跳过动画」立即呈现与播放完一致的终态；`prefers-reduced-motion` 直接终态；重复点击被忽略；终态号码为 DOM 文本且 `aria-live` 只播报一次；Canvas 层 `aria-hidden="true"`。
