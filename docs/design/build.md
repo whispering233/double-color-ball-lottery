@@ -50,9 +50,9 @@
 | 外壳 | 状态 | 说明 |
 | :--- | :--- | :--- |
 | 本地脚本 | **主链路** | `pnpm data:update` → 校验 → 提交 `data/draws.json` → push 触发构建 |
-| GitHub Actions `fetch-data` | 待验证 | 定时（UTC 13:40，对应北京时间 21:40）运行同一脚本；**境外 runner 能否访问中彩网未验证**，须先手动触发一次确认 |
+| GitHub Actions `fetch-data` | 不可用（未启用 schedule） | 2026-12-19 手动 `workflow_dispatch` 验证失败：Actions runner 请求 `m.zhcw.com` 报 `fetch failed`（客户端 2 次重试后中止）；未启用 `schedule`，本地脚本为唯一数据更新链路 |
 
-Actions 启用条件：手动 `workflow_dispatch` 运行成功且 diff 正常后，才允许开启 `schedule`。若被 WAF 或网络拦截，保持本地脚本为唯一链路。
+Actions 启用条件：手动 `workflow_dispatch` 运行成功且 diff 正常后，才允许开启 `schedule`。本次手动验证因境外 runner 无法访问中彩网而失败（见上表），未启用 `schedule`，本地脚本为唯一数据更新链路。
 
 `fetch-data` 工作流契约（验证通过后才启用 `schedule`）：
 
