@@ -33,6 +33,8 @@
 
 ### 当前：GitHub Pages
 
+已启用，线上地址：<https://whispering233.github.io/double-color-ball-lottery/>。
+
 | 项 | 约定 |
 | :--- | :--- |
 | 仓库可见性 | **必须公开**（GitHub Pages 免费版不支持私有仓库） |

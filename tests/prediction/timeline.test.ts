@@ -32,7 +32,7 @@ describe('预测动画分镜时间', () => {
     expect(TIMELINE_TOTAL).toBeLessThanOrEqual(7000);
   });
 
-  it('按时间返回阶段与矩阵填充格数', () => {
+  it('按时间返回阶段与圆球填充数量', () => {
     expect(stateAt(0)).toEqual({ stage: 'press', filled: 0 });
     expect(stateAt(399)).toEqual({ stage: 'press', filled: 0 });
     expect(stageAt(400)).toBe('mixing');
@@ -52,7 +52,7 @@ describe('预测动画分镜时间', () => {
     expect(stateAt(6200)).toEqual({ stage: 'done', filled: 35 });
   });
 
-  it('矩阵填充格数在整个动画中单调递增并覆盖 0–35', () => {
+  it('圆球填充数量在整个动画中单调递增并覆盖 0–35', () => {
     let previous = 0;
     for (let elapsed = 0; elapsed <= TIMELINE_TOTAL; elapsed += 50) {
       const { filled } = stateAt(elapsed);

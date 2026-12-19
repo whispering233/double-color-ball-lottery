@@ -5,7 +5,7 @@
 ## 部署与运维
 
 - **候选：迁移到 Cloudflare Pages** — 价值：摆脱 GitHub Pages 的公开仓库限制与 `/<repo>/` 前缀；来源：`design/build.md`
-- **候选：启用 Actions 定时抓取** — 价值：无人值守更新，免除本地开机；来源：`design/10-data-pipeline.md`、`design/build.md`
+- **候选：启用 Actions 定时抓取** — 现状：`workflow_dispatch` 已验证失败（Actions runner 访问中彩网报 `fetch failed`），需先解决境外 runner 网络可达性；来源：`design/build.md`
 - **候选：自定义域名 + 访问可用性实测** — 价值：`*.github.io` 与 `*.pages.dev` 在大陆的可用性均无官方保证；来源：`research/30-cf-stack-and-charts.md`
 - **候选：Actions 中固定第三方 action 的 commit SHA** — 价值：消除 mutable tag 供应链风险；来源：仓库静态检查告警
 
@@ -25,4 +25,4 @@
 ## 工程
 
 - **候选：CHANGELOG 条目生成脚本** — 价值：减少手写发版说明的重复劳动；来源：`design/build.md` 版本发布
-- **候选：可视化回归截图** — 价值：五个视图在 375/768 px 的布局稳定性；来源：`design/test.md`
+- **候选：可视化回归截图** — 价值：四个视图在 375/768 px 的布局稳定性；来源：`design/test.md`

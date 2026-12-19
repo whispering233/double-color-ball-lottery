@@ -4,6 +4,8 @@
 入口页可生成 5 注号码（4 注时段频率 + 1 注周易卦数）并播放八卦与摇奖机街机动效；
 历史开奖、统计、关于收在顶部导航菜单中。
 
+线上站点：<https://whispering233.github.io/double-color-ball-lottery/>
+
 只读、无账号、无投注入口。预测结果每次随机生成，仅供娱乐，不构成投注建议。
 
 ## 路由
@@ -32,6 +34,9 @@ pnpm dev        # 本地开发服务器
 pnpm build      # 产出静态站点到 dist/
 pnpm preview    # 预览构建产物
 pnpm test       # 单元测试
+pnpm data:verify          # 数据校验（不变量、连续性、校验和、快照）
+pnpm data:verify:selftest # 校验器反例自测
+pnpm data:update          # 增量抓取（本地为唯一可用更新链路）
 ```
 
 构建期变量：
@@ -47,10 +52,11 @@ pnpm test       # 单元测试
 派生指标（和值、遗漏等）不入库，由前端按当前窗口实时计算；预测页首次使用时按需加载全量数据。
 
 数据口径、缺失语义与校验规则见 `docs/db/`，抓取与更新流程见 `docs/design/10-data-pipeline.md`。
+GitHub Actions `fetch-data` 工作流保留手动触发；因境外 runner 无法访问中彩网，未启用 `schedule`，本地 `pnpm data:update` 是唯一可用更新链路（见 `docs/design/build.md`）。
 
 ## 部署
 
-推送到 `main` 由 GitHub Actions 构建并发布到 GitHub Pages；Cloudflare Pages 为远期目标。
+推送到 `main` 由 GitHub Actions 构建并发布到 GitHub Pages（<https://whispering233.github.io/double-color-ball-lottery/>）；Cloudflare Pages 为远期目标。
 `BASE_PATH` 由工作流的 `actions/configure-pages` 输出注入。细节见 `docs/design/build.md`。
 
 ## 文档

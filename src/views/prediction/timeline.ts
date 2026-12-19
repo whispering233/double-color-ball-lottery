@@ -23,13 +23,13 @@ export const HEXAGRAM_COUNT = 64;
 export const RING_TURNS = 4;
 export const BAGUA_TURNS = 3;
 
-/** 5 注 × (6 红 + 1 蓝) 矩阵格总数 */
+/** 5 注 × (6 红 + 1 蓝) 圆形号码球总数 */
 export const CELL_COUNT = 35;
 export const FIRST_FOUR_ROWS_CELLS = 28;
 
 export interface AnimationState {
   stage: Stage;
-  /** 已填满的矩阵格数（0–35，按行从左到右、从上到下） */
+  /** 已填满的圆球数（0–35，按行从左到右、从上到下） */
   filled: number;
 }
 
