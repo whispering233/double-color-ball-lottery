@@ -16,23 +16,11 @@
 - **回滚**：`git revert <sha>`；Pages 部署可在仓库设置中回退到上一版本
 - **参考**：`docs/design/build.md`
 
-### T18 旧页面视觉迁移
-
-- **目标**：走势、统计、关于、历史开奖（含球体/列表/奖级组件）迁移到赛博中华深色 token 与零圆角/霓虹组件语言；移除统计页主题监听；删除旧 token 临时别名，全站样式仅引用新 token；功能与既有测试不变。
-- **改动范围**：`src/views/result/**`、`src/views/grid/**`、`src/views/charts/**`、`src/views/about/**`、`src/styles/tokens.css`（仅删除旧 token 别名）。不改 `src/pages/**`、`src/layouts/**`、`src/lib/**`。
-- **依赖**：无
-- **验收**：
-  1. `pnpm test` 全绿（指标、图表模型、网格、格式化用例不变）；`pnpm build` 通过；五个视图在 375 px 下无整页横向溢出，走势网格自身滚动与 sticky 正常。
-  2. 手测清单（`test.md` 第 1–2、8–11 条）通过：历史开奖缺失资金显示「—」与展开奖级明细；走势窗口 30/50/100 与读屏摘要；统计 5 图 2 表含等价表格与 `role="img"`/`aria-label`、资金走势仅用 `partial === false` 期次、起点 2005001；关于页数据与 `meta` 一致。
-  3. `grep` 确认无 `prefers-color-scheme` 媒体查询、无旧 token 别名残留；统计页不再监听主题切换；构建体积符合预算（首屏 JS ≤ 60 KB、统计视图 JS 增量 ≤ 28 KB）。
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：`docs/ui/DESIGN.md`、`docs/design/20-frontend.md`「视图二：历史开奖」至「视图五：关于」、`docs/design/test.md`「手测清单」
-
 ### T19 文档与收尾
 
 - **目标**：同步 `README.md`、`CHANGELOG.md`（Unreleased）与设计/研究文档中的过期描述；完成最终构建验收（base 前缀、产物中立性、跳转页、体积预算）。
 - **改动范围**：`README.md`、`CHANGELOG.md`、`docs/**`（仅文档同步）。不改 `src/`、`scripts/`。
-- **依赖**：T18（旧页面视觉迁移）
+- **依赖**：无
 - **验收**：
   1. `pnpm test`、`pnpm build` 全绿；`BASE_PATH=/repo/` 构建下所有链接/资源/数据请求/`/predict` 跳转带前缀；`dist/` 无 `_headers`、`_redirects`、Functions、硬编码根路径、第三方 CDN 或 webfont。
   2. `README.md` 描述的新定位、路由、预测规则与技术栈与实现一致（无 Chart.js/五策略/回测等过期描述）；`CHANGELOG.md` 的 `Unreleased` 记录用户可见变更且不含卡片编号；docs 中过期引用清理完毕（含 `docs/research/20-reference-projects.md` 中与现行定位相反的预测建议注明已否决）。
