@@ -1,0 +1,50 @@
+# 手动触发的数据增量更新（fetch-data）
+# 契约见 docs/design/build.md「数据更新的两种外壳」：
+# - 仅 workflow_dispatch，验证通过前不启用 schedule
+# - 权限仅 contents: write，不上传制品、不建 Release
+# - 数据无变化则不提交；有变化时只提交 data/draws.json，由 push 触发 Deploy
+name: Fetch data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Update data
+        run: node scripts/fetch/update.mjs
+
+      - name: Verify data
+        run: node scripts/verify/verify.mjs
+
+      - name: Commit and push if data changed
+        run: |
+          if git diff --quiet -- data/draws.json; then
+            echo "数据无变化，不提交、不触发构建。"
+            exit 0
+          fi
+          last_issue=$(node -e "const data = require('./data/draws.json'); process.stdout.write(data.meta.lastIssue);")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/draws.json
+          git commit -m "data: 更新开奖数据至 ${last_issue}"
+          git push origin HEAD:main
