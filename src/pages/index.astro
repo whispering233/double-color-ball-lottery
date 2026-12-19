@@ -1,20 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { latestDraws } from '../lib/draws';
 import PredictionApp from '../views/prediction/PredictionApp';
 import '../views/prediction/prediction.css';
-
-const source = latestDraws.at(-1);
-const latest =
-  source === undefined
-    ? null
-    : { issue: source.issue, date: source.date, red: source.red, blue: source.blue };
-
-const rawBase = import.meta.env.BASE_URL;
-const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-const historyHref = `${base}history/`;
 ---
 
 <Base title="预测" current="predict">
-  <PredictionApp client:load latest={latest} historyHref={historyHref} />
+  <PredictionApp client:load />
 </Base>

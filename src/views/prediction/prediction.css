@@ -1,18 +1,27 @@
-/* 预测入口：一屏布局（摇奖机舞台 + 街机按钮 + 5×7 号码矩阵 + 最新一期一行）。 */
+/* 预测入口：整页一个舞台（摇奖机/八卦盘 → 号码球矩阵 → 底部街机摇杆按钮）。 */
 
 .prediction {
-  display: grid;
-  gap: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  min-height: calc(100dvh - 50px - var(--spacing-12) - var(--spacing-32));
+  margin: 0 auto;
 }
 
 .prediction-stage {
-  padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
 }
 
 .prediction-controls {
   display: flex;
   justify-content: center;
-  margin-top: calc(var(--spacing-8) * -1);
+  margin-top: auto;
+  padding-top: var(--spacing-8);
 }
 
 /* 街机摇杆按钮：图标按钮（无文字），方形近黑底 + 金边 + 朱红摇杆球 */
@@ -67,9 +76,9 @@
 }
 
 .arcade-button__icon {
+  display: block;
   width: 48px;
   height: 48px;
-  display: block;
 }
 
 .arcade-button__base,
@@ -108,7 +117,7 @@
 }
 
 .prediction__status {
-  margin: var(--spacing-8) 0 0;
+  margin: var(--spacing-4) 0 0;
   color: var(--color-neon-cyan);
   font-family: var(--font-mono);
   font-size: var(--text-label);
@@ -133,9 +142,9 @@
 .machine-stage {
   position: relative;
   display: grid;
+  flex: 1 1 auto;
   place-items: center;
-  min-height: 196px;
-  margin: 0 0 var(--spacing-4);
+  min-height: 230px;
   overflow: hidden;
 }
 
@@ -157,7 +166,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(100%, 250px);
+  width: min(100%, 300px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
 }
@@ -212,7 +221,7 @@
 
 .machine__dome {
   position: relative;
-  width: min(42vw, 148px);
+  width: min(46vw, 168px);
   aspect-ratio: 1;
   overflow: hidden;
   background: radial-gradient(circle at 50% 30%, var(--surface-gold-frame), var(--color-near-black) 72%);
@@ -249,40 +258,37 @@
   box-shadow: var(--glow-dual);
 }
 
-/* 5×(6+1) 号码矩阵：逐格填满 */
+/* 5×(6+1) 号码球：5 行 7 列圆形格子，逐球填满 */
 
 .prediction-matrix {
-  padding: var(--spacing-8) var(--spacing-12);
+  flex: 0 0 auto;
 }
 
 .matrix-list {
   display: grid;
-  gap: 4px;
+  justify-items: center;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .matrix-row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1fr);
-  gap: 4px;
-}
-
-.matrix-row .sr-only + .matrix-cell {
-  /* 第一个红球格保持与其余红球一致 */
-  margin-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 .matrix-cell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 0;
+  width: 28px;
   height: 28px;
-  background: var(--color-near-black);
-  border: 1px solid var(--color-divider);
-  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
   color: var(--color-text);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -291,8 +297,7 @@
 }
 
 .matrix-cell--blue {
-  margin-left: 4px;
-  border-color: var(--color-border);
+  margin-left: 6px;
 }
 
 .matrix-cell--filled.matrix-cell--red {
@@ -307,31 +312,8 @@
   color: var(--color-ball-blue-fg);
 }
 
-.latest-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-8);
-  padding: var(--spacing-8) var(--spacing-12);
-  background: var(--surface-gold-frame);
-  border: 1px solid var(--color-divider);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.latest-line:hover {
-  border-color: var(--color-border-strong);
-}
-
-.latest-line--empty {
-  font-family: var(--font-serif);
-  font-size: var(--text-label);
-}
-
-.latest-line__meta {
-  color: var(--color-gold);
-  font-size: var(--text-label);
-  letter-spacing: 0.06em;
+.matrix-cell--filled {
+  box-shadow: var(--gold-rim);
 }
 
 .sr-only {
@@ -416,19 +398,11 @@
 
 @media (min-width: 900px) {
   .prediction {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    align-items: start;
-  }
-
-  .latest-line {
-    grid-column: 1 / -1;
-  }
-
-  .prediction-matrix {
-    padding: var(--spacing-16);
+    max-width: 620px;
   }
 
   .matrix-cell {
+    width: 34px;
     height: 34px;
     font-size: var(--text-label);
   }

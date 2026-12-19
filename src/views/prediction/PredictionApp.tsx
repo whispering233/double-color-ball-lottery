@@ -1,5 +1,5 @@
 /**
- * 预测入口视图：待机摇奖机 → 点击街机按钮 → 加载/计算 5 注 → 预测动画 → 5×7 矩阵逐个填满。
+ * 预测入口视图：整页一个舞台（摇奖机/八卦盘 → 号码球矩阵 → 底部街机摇杆按钮）。
  * 预测口径见 docs/design/30-predictor.md；分镜见 docs/ui/prototype/README.md。
  */
 
@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Hexagram } from '../../lib/hexagram';
 import { generatePredictions } from '../../lib/predictor';
 import type { PredictionNote } from '../../lib/predictor';
-import DrawBalls from '../result/DrawBalls';
 import { formatBall } from '../result/format';
 import LotteryStage from './LotteryStage';
 import { createMachineScene } from './machineScene';
@@ -24,18 +23,6 @@ import {
 } from './timeline';
 import type { Stage, UiPhase, UiStage } from './timeline';
 import './prediction.css';
-
-export interface LatestDrawInfo {
-  issue: string;
-  date: string;
-  red: number[];
-  blue: number;
-}
-
-interface Props {
-  latest: LatestDrawInfo | null;
-  historyHref: string;
-}
 
 interface MatrixCell {
   value: number;
@@ -58,7 +45,7 @@ function matrixRows(notes: PredictionNote[] | null): (MatrixCell | null)[][] {
   });
 }
 
-export default function PredictionApp({ latest, historyHref }: Props) {
+export default function PredictionApp() {
   const [phase, setPhase] = useState<UiPhase>('idle');
   const [displayStage, setDisplayStage] = useState<UiStage>('idle');
   const [notes, setNotes] = useState<PredictionNote[] | null>(null);
@@ -342,6 +329,29 @@ export default function PredictionApp({ latest, historyHref }: Props) {
           canvasRef={canvasRef}
         />
 
+        <div class="prediction-matrix" role="group" aria-label="预测号码矩阵">
+          <ol class="matrix-list">
+            {rows.map((cells, rowIndex) => (
+              <li class="matrix-row" key={rowIndex}>
+                <span class="sr-only">第 {rowIndex + 1} 注 红球</span>
+                {cells.map((cell, colIndex) => {
+                  const isFilled = rowIndex * COLS + colIndex < filled && cell !== null;
+                  const tone = cell?.tone ?? (colIndex === COLS - 1 ? 'blue' : 'red');
+                  const classes = ['matrix-cell', `matrix-cell--${tone}`];
+                  if (isFilled) classes.push('matrix-cell--filled');
+                  return (
+                    <span class={classes.join(' ')} key={colIndex}>
+                      {isFilled && cell !== null ? formatBall(cell.value) : ''}
+                    </span>
+                  );
+                })}
+                <span class="sr-only">蓝球</span>
+              </li>
+            ))}
+          </ol>
+          <p class="sr-only">{srHexagram}</p>
+        </div>
+
         <div class="prediction-controls">
           <button
             type="button"
@@ -386,40 +396,6 @@ export default function PredictionApp({ latest, historyHref }: Props) {
           {announcement}
         </p>
       </section>
-
-      <section class="prediction-matrix card" aria-label="预测号码矩阵">
-        <ol class="matrix-list">
-          {rows.map((cells, rowIndex) => (
-            <li class="matrix-row" key={rowIndex}>
-              <span class="sr-only">第 {rowIndex + 1} 注 红球</span>
-              {cells.map((cell, colIndex) => {
-                const isFilled = rowIndex * COLS + colIndex < filled && cell !== null;
-                const tone = cell?.tone ?? (colIndex === COLS - 1 ? 'blue' : 'red');
-                const classes = ['matrix-cell', `matrix-cell--${tone}`];
-                if (isFilled) classes.push('matrix-cell--filled');
-                return (
-                  <span class={classes.join(' ')} key={colIndex}>
-                    {isFilled && cell !== null ? formatBall(cell.value) : ''}
-                  </span>
-                );
-              })}
-              <span class="sr-only">蓝球</span>
-            </li>
-          ))}
-        </ol>
-        <p class="sr-only">{srHexagram}</p>
-      </section>
-
-      {latest === null ? (
-        <p class="latest-line latest-line--empty muted">暂无开奖数据</p>
-      ) : (
-        <a class="latest-line" href={historyHref}>
-          <span class="latest-line__meta num">
-            第 {latest.issue} 期 · {latest.date}
-          </span>
-          <DrawBalls red={latest.red} blue={latest.blue} size="compact" />
-        </a>
-      )}
     </div>
   );
 }
