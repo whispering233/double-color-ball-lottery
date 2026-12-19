@@ -16,18 +16,6 @@
 - **回滚**：`git revert <sha>`；Pages 部署可在仓库设置中回退到上一版本
 - **参考**：`docs/design/build.md`
 
-### T17 预测动画
-
-- **目标**：在预测入口接入赛博中华风预测动画：SVG 摇奖机/后天八卦盘/文王序 64 卦环/6 爻 + Canvas 2D 球群伪物理 + DOM/SVG WAAPI 分镜；提供跳过、`prefers-reduced-motion`、离屏/切页暂停与终态 `aria-live` 播报。
-- **改动范围**：`src/views/prediction/**`、`tests/prediction/**`。不改 `src/styles/**`、不改其他视图与预测算法库。
-- **依赖**：无
-- **验收**：
-  1. `pnpm test` 全绿；新增动画计划纯函数用例覆盖阶段顺序与 5–7 秒总时长、跳过与 reduced-motion 终态一致、状态机与重复触发忽略。
-  2. 手测：点击「开始预测」约 5–7 秒完成混球 → 第 1–4 注 → 第 5 注定格第 x 卦与 6 爻 → 定格；「跳过动画」立即呈现与播放完一致的终态；`prefers-reduced-motion` 直接终态；重复点击被忽略；终态号码为 DOM 文本且 `aria-live` 只播报一次；Canvas 层 `aria-hidden="true"`。
-  3. 切后台或舞台离屏时动画暂停、恢复后继续；375 px 与桌面两栏无横向溢出；构建后全站 JS gzip ≤ 60 KB 且实测值记录在提交说明中。
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：`docs/ui/DESIGN.md`「Motion」「Lottery Machine」「Bagua Dial & 64 Ring」、`docs/ui/prototype/README.md`「预测动画分镜」「状态机」、`docs/design/test.md`「手测清单」第 6 条
-
 ### T18 旧页面视觉迁移
 
 - **目标**：走势、统计、关于、历史开奖（含球体/列表/奖级组件）迁移到赛博中华深色 token 与零圆角/霓虹组件语言；移除统计页主题监听；删除旧 token 临时别名，全站样式仅引用新 token；功能与既有测试不变。
@@ -44,7 +32,7 @@
 
 - **目标**：同步 `README.md`、`CHANGELOG.md`（Unreleased）与设计/研究文档中的过期描述；完成最终构建验收（base 前缀、产物中立性、跳转页、体积预算）。
 - **改动范围**：`README.md`、`CHANGELOG.md`、`docs/**`（仅文档同步）。不改 `src/`、`scripts/`。
-- **依赖**：T17（预测动画）、T18（旧页面视觉迁移）
+- **依赖**：T18（旧页面视觉迁移）
 - **验收**：
   1. `pnpm test`、`pnpm build` 全绿；`BASE_PATH=/repo/` 构建下所有链接/资源/数据请求/`/predict` 跳转带前缀；`dist/` 无 `_headers`、`_redirects`、Functions、硬编码根路径、第三方 CDN 或 webfont。
   2. `README.md` 描述的新定位、路由、预测规则与技术栈与实现一致（无 Chart.js/五策略/回测等过期描述）；`CHANGELOG.md` 的 `Unreleased` 记录用户可见变更且不含卡片编号；docs 中过期引用清理完毕（含 `docs/research/20-reference-projects.md` 中与现行定位相反的预测建议注明已否决）。
