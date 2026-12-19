@@ -1,49 +1,56 @@
 /* 走势网格样式：单一横向滚动容器承载整张表，行首列贴左、表头贴顶。
-   颜色只引用 src/styles/tokens.css 的变量，深浅色自动跟随。 */
+   颜色只引用 src/styles/tokens.css 的新 token；全站唯一深色赛博中华主题。 */
 
 .trend-grid {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--spacing-12);
 }
 
 .trend-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--spacing-8);
 }
 
 .trend-windows {
   display: inline-flex;
-  gap: var(--space-1);
+  gap: var(--spacing-4);
 }
 
 .trend-window {
   min-width: 44px;
   min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--fg);
-  font: inherit;
-  font-size: var(--text-sm);
+  padding: 0 var(--spacing-12);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
   cursor: pointer;
+  transition: border-color var(--motion-fast) linear, color var(--motion-fast) linear;
+}
+
+.trend-window:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-neon-cyan);
 }
 
 .trend-window--active {
-  border-color: var(--accent);
-  background: var(--surface-2);
-  color: var(--accent);
-  font-weight: 600;
+  background: var(--surface-gold-frame);
+  border-color: var(--color-neon-cyan);
+  color: var(--color-neon-cyan);
+  font-weight: 700;
 }
 
 .trend-summary {
   flex: 1 1 260px;
   margin: 0;
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
 }
 
 /* 唯一的滚动容器：只有横向滚动，页面纵向滚动不发生在此处 */
@@ -51,8 +58,9 @@
   overflow-x: auto;
   overflow-y: visible;
   max-width: 100%;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  background: var(--color-near-black);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
 }
 
 .trend-table {
@@ -61,6 +69,7 @@
   width: max-content;
   border-collapse: separate;
   border-spacing: 0;
+  font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -80,9 +89,9 @@
   top: 0;
   z-index: 2;
   padding: 4px 0;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--fg-muted);
+  background: var(--color-near-black);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-gold);
   font-weight: 600;
   text-align: center;
 }
@@ -90,27 +99,28 @@
 .trend-table thead .trend-issue-head {
   left: 0;
   z-index: 3;
-  padding-left: var(--space-2);
-  border-right: 1px solid var(--border);
+  padding-left: var(--spacing-8);
+  border-right: 1px solid var(--color-border);
   text-align: left;
 }
 
 .trend-table thead .trend-head--red {
-  color: var(--ball-red);
+  color: var(--color-ball-red);
 }
 
 .trend-table thead .trend-head--blue {
-  color: var(--ball-blue);
+  color: var(--color-ball-blue);
 }
 
 .trend-table tbody th {
   position: sticky;
   left: 0;
   z-index: 1;
-  padding: 2px var(--space-2);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  padding: 2px var(--spacing-8);
+  background: var(--color-near-black);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text);
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
@@ -118,38 +128,40 @@
 
 .trend-issue-id {
   display: block;
-  font-family: var(--font-num);
+  color: var(--color-gold);
+  font-family: var(--font-mono);
   font-size: 11px;
 }
 
 .trend-issue-date {
   display: block;
-  color: var(--fg-muted);
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
 .trend-cell {
   padding: 3px 0;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  color: var(--fg-muted);
+  background: transparent;
+  border-right: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
   text-align: center;
 }
 
 .trend-cell--hit {
-  color: var(--ball-red-fg);
-  background: var(--ball-red);
-  font-weight: 600;
+  background: var(--color-ball-red);
+  color: var(--color-ball-red-fg);
+  font-weight: 700;
 }
 
 .trend-cell--blue.trend-cell--hit {
-  color: var(--ball-blue-fg);
-  background: var(--ball-blue);
+  background: var(--color-ball-blue);
+  color: var(--color-ball-blue-fg);
 }
 
 /* 连号：同一期内相邻号码同时命中 */
 .trend-cell--consecutive {
-  outline: 2px solid var(--fg);
+  outline: 2px solid var(--color-neon-cyan);
   outline-offset: -2px;
 }
 
@@ -160,7 +172,7 @@
 }
 
 .trend-blue-start {
-  border-left: 2px solid var(--border);
+  border-left: 2px solid var(--color-border-strong);
 }
 
 .visually-hidden {

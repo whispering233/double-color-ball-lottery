@@ -3,25 +3,32 @@
 .prize-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
 }
 
 .prize-table th,
 .prize-table td {
-  padding: var(--space-1) var(--space-2);
-  border-bottom: 1px solid var(--border);
+  padding: var(--spacing-4) var(--spacing-8);
+  border-bottom: 1px solid var(--color-divider);
   text-align: left;
   overflow-wrap: anywhere;
 }
 
 .prize-table thead th {
-  color: var(--fg-muted);
+  color: var(--color-gold);
   font-weight: 400;
+  letter-spacing: 0.06em;
 }
 
 .prize-table tbody th {
+  color: var(--color-text);
   font-weight: 600;
   white-space: nowrap;
+}
+
+.prize-table tbody td {
+  color: var(--color-neon-cyan);
 }
 
 .prize-table th:last-child,
@@ -31,12 +38,12 @@
 
 .prize-table tbody tr:last-child th,
 .prize-table tbody tr:last-child td {
-  border-bottom: 0;
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .prize-missing {
   margin: 0;
-  padding: var(--space-2) 0;
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  padding: var(--spacing-8) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
 }

@@ -35,8 +35,6 @@ export interface StatsAppProps {
 const SSR_CHART_WIDTH = 640;
 const MIN_CHART_WIDTH = 280;
 
-type ColorScheme = 'light' | 'dark';
-
 function frequencyPeak(labels: string[], counts: number[]): { label: string; count: number } {
   let index = 0;
   for (let cursor = 1; cursor < counts.length; cursor += 1) {
@@ -68,7 +66,6 @@ export default function StatsApp({ draws }: StatsAppProps) {
   const [allDraws, setAllDraws] = useState<StatsDraw[] | null>(null);
   const [allFailed, setAllFailed] = useState(false);
   const [width, setWidth] = useState(SSR_CHART_WIDTH);
-  const [scheme, setScheme] = useState<ColorScheme>('light');
   const hostRef = useRef<HTMLDivElement>(null);
 
   // 查询串只能在挂载后读；SSR 与客户端首帧都按缺省 30 渲染，避免 hydration 不一致
@@ -103,15 +100,6 @@ export default function StatsApp({ draws }: StatsAppProps) {
     const observer = new ResizeObserver(update);
     observer.observe(host);
     return () => observer.disconnect();
-  }, []);
-
-  // 深色模式切换后重建图表实例（颜色本身来自 CSS 变量，重建遵守图表生命周期约定）
-  useEffect(() => {
-    const media = matchMedia('(prefers-color-scheme: dark)');
-    const update = (): void => setScheme(media.matches ? 'dark' : 'light');
-    update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
   }, []);
 
   const source = size === 'all' ? (allDraws ?? draws) : draws;
@@ -150,8 +138,8 @@ export default function StatsApp({ draws }: StatsAppProps) {
   const fundsFirst = model.funds[0]?.issue ?? '—';
   const fundsLast = model.funds[model.funds.length - 1]?.issue ?? '—';
 
-  // 窗口、数据量或主题变化时都换 key，由 Preact 卸载旧图表再挂载新图表
-  const chartKey = `${size}-${model.drawCount}-${scheme}`;
+  // 窗口或数据量变化时换 key，由 Preact 卸载旧图表再挂载新图表
+  const chartKey = `${size}-${model.drawCount}`;
   const sumDomain: [number, number] = [
     model.sums[0]?.start ?? 20,
     (model.sums[model.sums.length - 1]?.end ?? 189) + 1,

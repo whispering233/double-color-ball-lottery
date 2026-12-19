@@ -1,10 +1,10 @@
-/* 统计视图样式：图表颜色只引用 tokens.css 的 CSS 变量，深浅色自动跟随。
+/* 统计视图样式：图表颜色只引用 tokens.css 的新 token（唯一深色赛博中华主题）。
    页面不出现横向溢出：SVG 宽度 100%，表格放在自己的横向滚动容器里。 */
 
 .stats {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--spacing-16);
   min-width: 0;
 }
 
@@ -12,59 +12,66 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--spacing-8);
 }
 
 .stats-windows {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--spacing-4);
 }
 
 .stats-window {
   min-width: 60px;
   min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--fg);
-  font: inherit;
-  font-size: var(--text-sm);
+  padding: 0 var(--spacing-12);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
   cursor: pointer;
+  transition: border-color var(--motion-fast) linear, color var(--motion-fast) linear;
+}
+
+.stats-window:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-neon-cyan);
 }
 
 .stats-window--active {
-  border-color: var(--accent);
-  background: var(--surface-2);
-  color: var(--accent);
-  font-weight: 600;
+  background: var(--surface-gold-frame);
+  border-color: var(--color-neon-cyan);
+  color: var(--color-neon-cyan);
+  font-weight: 700;
 }
 
 .stats-summary {
   flex: 1 1 220px;
   margin: 0;
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
 }
 
 .stats-note {
   margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  padding: var(--spacing-8) var(--spacing-12);
+  background: var(--surface-gold-frame);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
 }
 
 .chart-figure {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--spacing-8);
   margin: 0;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border);
+  padding-top: var(--spacing-12);
+  border-top: 1px solid var(--color-divider);
 }
 
 .stats > .chart-figure:first-of-type {
@@ -78,14 +85,19 @@
 
 .chart-title {
   margin: 0;
-  font-size: var(--text-base);
+  color: var(--color-text);
+  font-size: var(--text-body-lg);
   font-weight: 600;
 }
 
+.stats-section .chart-title {
+  font-size: var(--text-subheading);
+}
+
 .chart-summary {
-  margin: var(--space-1) 0 0;
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  margin: var(--spacing-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
 }
 
 .chart-plot {
@@ -101,50 +113,52 @@
 
 /* SVG 内的文字与线条：颜色全部来自 CSS 变量 */
 .chart-grid-line {
-  stroke: var(--border);
+  stroke: var(--color-divider);
   stroke-width: 1;
 }
 
 .chart-axis-line {
-  stroke: var(--fg-muted);
+  stroke: var(--color-border);
   stroke-width: 1;
 }
 
 .chart-tick-text {
-  fill: var(--fg-muted);
-  font-family: var(--font-num);
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-size: 10px;
 }
 
 .chart-note-text {
-  fill: var(--fg-muted);
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-size: 10px;
 }
 
 .chart-bar {
-  fill: var(--accent);
+  fill: var(--color-neon-cyan);
 }
 
 .chart-bars--red .chart-bar {
-  fill: var(--ball-red);
+  fill: var(--color-ball-red);
 }
 
 .chart-bars--blue .chart-bar {
-  fill: var(--ball-blue);
+  fill: var(--color-ball-blue);
 }
 
 .chart-bars--accent .chart-bar {
-  fill: var(--accent);
+  fill: var(--color-gold);
 }
 
 .chart-ref-line {
-  stroke: var(--fg-muted);
+  stroke: var(--color-pale-violet);
   stroke-width: 1;
   stroke-dasharray: 4 3;
 }
 
 .chart-ref-text {
-  fill: var(--fg-muted);
+  fill: var(--color-pale-violet);
+  font-family: var(--font-mono);
   font-size: 10px;
 }
 
@@ -155,65 +169,67 @@
 }
 
 .chart-line--sales {
-  stroke: var(--accent);
+  stroke: var(--color-neon-cyan);
 }
 
 .chart-line--pool {
-  stroke: var(--ball-red);
+  stroke: var(--color-ball-red);
 }
 
 .chart-dot--sales {
-  fill: var(--accent);
+  fill: var(--color-neon-cyan);
 }
 
 .chart-dot--pool {
-  fill: var(--ball-red);
+  fill: var(--color-ball-red);
 }
 
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: 0 0 var(--space-1);
+  gap: var(--spacing-12);
+  margin: 0 0 var(--spacing-4);
   padding: 0;
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
   list-style: none;
 }
 
 .chart-legend li {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--spacing-4);
 }
 
 .chart-swatch {
   display: inline-block;
   width: 16px;
   height: 2px;
-  border-radius: 1px;
-  background: var(--accent);
+  background: var(--color-neon-cyan);
 }
 
 .chart-swatch--pool {
-  background: var(--ball-red);
+  background: var(--color-ball-red);
 }
 
 .chart-details {
-  font-size: var(--text-sm);
+  font-size: var(--text-label);
 }
 
 .chart-details summary {
+  color: var(--color-neon-cyan);
   cursor: pointer;
-  color: var(--accent);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
 }
 
 .stats-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border);
+  gap: var(--spacing-4);
+  padding-top: var(--spacing-12);
+  border-top: 1px solid var(--color-divider);
 }
 
 /* 表格自带横向滚动容器，保证 375 px 下页面本身不横向溢出 */
@@ -225,30 +241,37 @@
 .stats-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
 }
 
 .stats-table th,
 .stats-table td {
-  padding: 6px var(--space-2);
-  border-bottom: 1px solid var(--border);
+  padding: 6px var(--spacing-8);
+  border-bottom: 1px solid var(--color-divider);
   text-align: left;
   white-space: nowrap;
 }
 
 .stats-table thead th {
-  color: var(--fg-muted);
+  color: var(--color-gold);
   font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .stats-table tbody th {
+  color: var(--color-text);
   font-weight: 500;
 }
 
+.stats-table tbody td {
+  color: var(--color-neon-cyan);
+}
+
 .table-caption {
-  padding: 0 0 var(--space-2);
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  padding: 0 0 var(--spacing-8);
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
   text-align: left;
 }
 
@@ -257,9 +280,9 @@
 }
 
 .ball-tag--red {
-  color: var(--ball-red);
+  color: var(--color-ball-red);
 }
 
 .ball-tag--blue {
-  color: var(--ball-blue);
+  color: var(--color-ball-blue);
 }

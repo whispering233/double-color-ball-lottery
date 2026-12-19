@@ -73,34 +73,6 @@
   --motion-fast: 180ms;
   --motion-base: 240ms;
   --motion-scan: 400ms;
-
-  /* 旧 token 别名：T18 迁移完成后删除 */
-  --bg: var(--color-near-black);
-  --surface: var(--surface-panel);
-  --surface-2: var(--surface-gold-frame);
-  --fg: var(--color-text);
-  --fg-muted: var(--color-text-muted);
-  --border: var(--color-border);
-  --accent: var(--color-neon-cyan);
-  --accent-fg: var(--color-near-black);
-  --ball-red: var(--color-ball-red);
-  --ball-red-fg: var(--color-ball-red-fg);
-  --ball-blue: var(--color-ball-blue);
-  --ball-blue-fg: var(--color-ball-blue-fg);
-  --space-1: var(--spacing-4);
-  --space-2: var(--spacing-8);
-  --space-3: var(--spacing-12);
-  --space-4: var(--spacing-16);
-  --space-5: var(--spacing-24);
-  --space-6: var(--spacing-32);
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-pill: 999px;
-  --font-sans: var(--font-serif);
-  --font-num: var(--font-mono);
-  --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
-  --text-lg: 1.0625rem;
 }
 
 @media (min-width: 768px) {
