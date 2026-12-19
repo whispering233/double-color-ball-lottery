@@ -9,6 +9,7 @@ export default defineConfig({
   site: process.env.SITE_URL || undefined,
   base,
   output: 'static',
+  devToolbar: { enabled: false },
   build: { format: 'directory' },
   integrations: [preact()],
 });

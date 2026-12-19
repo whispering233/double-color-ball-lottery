@@ -17,7 +17,6 @@
 
 ## 展示
 
-- **候选：走势网格虚拟滚动** — 价值：支持“全部期次”视图（当前上限 100 期）；来源：`design/20-frontend.md`
 - **候选：图表交互升级（ECharts 子集）** — 价值：双指缩放、跨图 axisPointer 联动；来源：`research/30-cf-stack-and-charts.md`
 - **候选：分享卡片** — 价值：把某期或某注号码导出为图片；来源：`design/00-master-design.md` 非目标
 - **候选：PWA 离线** — 价值：弱网下打开即用；来源：`research/20-reference-projects.md`

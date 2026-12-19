@@ -20,15 +20,16 @@ describe('预测结果文本摘要', () => {
     );
   });
 
-  it('五注摘要包含注名、号码与第 5 注卦名卦号', () => {
+  it('五注摘要按注序包含号码与第 5 注卦名卦号', () => {
     const notes = generatePredictions(makeDraws(100), () => 0);
     const summary = predictionSummary(notes);
     expect(summary).toContain('已生成 5 注预测');
-    expect(summary).toContain('全时段预测：红球');
-    expect(summary).toContain('近75%时段预测：红球');
-    expect(summary).toContain('近50%时段预测：红球');
-    expect(summary).toContain('近25%时段预测：红球');
-    expect(summary).toContain('周易卦数预测（第 1 卦 乾）');
+    expect(summary).toContain('第 1 注：红球');
+    expect(summary).toContain('第 2 注：红球');
+    expect(summary).toContain('第 3 注：红球');
+    expect(summary).toContain('第 4 注：红球');
+    expect(summary).toContain('第 5 注：红球');
+    expect(summary).toContain('（第 1 卦 乾）');
   });
 
   it('空结果返回空串', () => {

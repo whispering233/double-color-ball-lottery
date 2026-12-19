@@ -12,12 +12,11 @@ export function ticketText(note: Pick<PredictionNote, 'red' | 'blue'>): string {
 
 export function predictionSummary(notes: readonly PredictionNote[]): string {
   if (notes.length === 0) return '';
-  const parts = notes.map((note) => {
-    const label =
-      note.kind === 'zhouyi'
-        ? `${note.name}（第 ${note.hexagram.number} 卦 ${note.hexagram.name}）`
-        : note.name;
-    return `${label}：${ticketText(note)}`;
+  const parts = notes.map((note, index) => {
+    const base = `第 ${index + 1} 注：${ticketText(note)}`;
+    return note.kind === 'zhouyi'
+      ? `${base}（第 ${note.hexagram.number} 卦 ${note.hexagram.name}）`
+      : base;
   });
   return `已生成 ${notes.length} 注预测。${parts.join('；')}`;
 }

@@ -4,7 +4,7 @@ import '../styles/layout.css';
 
 interface Props {
   title: string;
-  current: 'predict' | 'history' | 'trends' | 'stats' | 'about';
+  current: 'predict' | 'history' | 'stats' | 'about';
 }
 
 const { title, current } = Astro.props;
@@ -16,14 +16,11 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const pages = [
   { key: 'predict', label: '预测', href: base },
   { key: 'history', label: '历史开奖', href: `${base}history/` },
-  { key: 'trends', label: '走势', href: `${base}trends/` },
   { key: 'stats', label: '统计', href: `${base}stats/` },
   { key: 'about', label: '关于', href: `${base}about/` },
 ] as const;
 
-const home = pages[0];
-const currentPage = pages.find((item) => item.key === current) ?? home;
-const menuItems = pages.filter((item) => item.key !== 'predict');
+const currentPage = pages.find((item) => item.key === current) ?? pages[0];
 ---
 
 <!doctype html>
@@ -40,43 +37,23 @@ const menuItems = pages.filter((item) => item.key !== 'predict');
   </head>
   <body>
     <header class="app-header">
-      <nav class="breadcrumb" aria-label="面包屑" data-breadcrumb>
-        <ol class="breadcrumb__list">
-          {
-            current === 'predict' ? (
-              <li class="breadcrumb__item">
-                <a class="breadcrumb__link" href={home.href} aria-current="page">
-                  {home.label}
-                </a>
-              </li>
-            ) : (
-              <>
-                <li class="breadcrumb__item">
-                  <a class="breadcrumb__link" href={home.href}>
-                    {home.label}
-                  </a>
-                </li>
-                <li class="breadcrumb__item">
-                  <span class="breadcrumb__current" aria-current="page">
-                    {currentPage.label}
-                  </span>
-                </li>
-              </>
-            )
-          }
-        </ol>
+      <nav class="topbar" aria-label="站点导航" data-nav>
+        <h1 class="topbar__title">{currentPage.label}</h1>
         <button
           type="button"
-          class="breadcrumb__toggle"
+          class="topbar__toggle"
+          aria-label="导航菜单"
           aria-expanded="false"
           aria-controls="site-menu"
           data-menu-toggle
         >
-          更多 ▾
+          <svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
         </button>
         <ul id="site-menu" class="site-menu" data-menu hidden>
           {
-            menuItems.map((item) => (
+            pages.map((item) => (
               <li>
                 <a
                   class={
@@ -85,6 +62,7 @@ const menuItems = pages.filter((item) => item.key !== 'predict');
                       : 'site-menu__link'
                   }
                   href={item.href}
+                  aria-current={item.key === current ? 'page' : undefined}
                 >
                   {item.label}
                 </a>
@@ -95,11 +73,10 @@ const menuItems = pages.filter((item) => item.key !== 'predict');
       </nav>
     </header>
     <main class:list={['app-main', { 'app-main--wide': current === 'predict' }]}>
-      <h1 class="app-title">{title}</h1>
       <slot />
     </main>
     <script>
-      const nav = document.querySelector<HTMLElement>('[data-breadcrumb]');
+      const nav = document.querySelector<HTMLElement>('[data-nav]');
       const toggle = nav?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
       const menu = nav?.querySelector<HTMLElement>('[data-menu]');
 

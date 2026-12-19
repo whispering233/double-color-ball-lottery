@@ -8,7 +8,6 @@ import type { Hexagram } from '../../lib/hexagram';
 import { generatePredictions } from '../../lib/predictor';
 import type { PredictionNote } from '../../lib/predictor';
 import DrawBalls from '../result/DrawBalls';
-import HexagramGlyph from './HexagramGlyph';
 import LotteryStage from './LotteryStage';
 import { createMachineScene } from './machineScene';
 import type { MachineScene } from './machineScene';
@@ -314,7 +313,7 @@ export default function PredictionApp({ latest, historyHref }: Props) {
   const slotNote = notes !== null && revealed >= 5 ? (notes[4] ?? null) : null;
   const visibleNotes = notes === null ? [] : notes.slice(0, revealed);
 
-  let resultsEmpty = '等待摇卦：点击「开始预测」生成 5 注号码。';
+  let resultsEmpty = '点击「开始预测」生成号码。';
   if (notes !== null && revealed === 0) resultsEmpty = '摇奖机运转中…';
 
   return (
@@ -323,15 +322,7 @@ export default function PredictionApp({ latest, historyHref }: Props) {
       ref={rootRef}
       data-phase={phase}
     >
-      <section class="prediction-stage card" ref={stageRef} aria-labelledby="prediction-stage-title">
-        <p class="prediction-stage__kicker num">CYBER · SSQ</p>
-        <h2 class="prediction-stage__title" id="prediction-stage-title">
-          摇卦 · 摇奖
-        </h2>
-        <p class="prediction-stage__lead">
-          生成 5 注号码：4 注时段频率 + 1 注周易卦数。每次点击重新随机生成，仅供娱乐。
-        </p>
-
+      <section class="prediction-stage card" ref={stageRef}>
         <LotteryStage
           stage={displayStage}
           activeHexagram={activeHexagram}
@@ -396,18 +387,14 @@ export default function PredictionApp({ latest, historyHref }: Props) {
           <ol class="prediction-notes">
             {visibleNotes.map((note, index) => (
               <li class="prediction-note card" key={`${note.kind}-${note.name}`}>
-                <div class="prediction-note__head">
-                  <span class="prediction-note__index num">
-                    {String(index + 1).padStart(2, '0')}
+                <span class="prediction-note__index num">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                {note.kind === 'zhouyi' ? (
+                  <span class="sr-only">
+                    第 {note.hexagram.number} 卦 {note.hexagram.name}
                   </span>
-                  <span class="prediction-note__name">{note.name}</span>
-                  {note.kind === 'zhouyi' ? (
-                    <span class="prediction-note__gua">
-                      第 {note.hexagram.number} 卦 · {note.hexagram.name}
-                    </span>
-                  ) : null}
-                </div>
-                {note.kind === 'zhouyi' ? <HexagramGlyph hexagram={note.hexagram} /> : null}
+                ) : null}
                 <DrawBalls red={note.red} blue={note.blue} size="compact" />
               </li>
             ))}

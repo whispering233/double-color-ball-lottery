@@ -10,7 +10,7 @@
 - **改动范围**：`.github/workflows/**`（`release.yml` 除外）。不改 `src/`。
 - **依赖**：无
 - **验收**：
-  1. 仓库公开且 Pages 已启用；一次 push 后五个视图路由（`/`、`/history`、`/trends`、`/stats`、`/about`）可访问。
+  1. 仓库公开且 Pages 已启用；一次 push 后四个视图路由（`/`、`/history`、`/stats`、`/about`）与 `/predict` 跳转页可访问。
   2. `deploy.yml` 注入 `BASE_PATH=/<repo>/`，构建产物与本地一致。
   3. 手动触发 `fetch-data` 一次并记录结果：成功则保留（不启用 schedule），失败则写明原因并不启用。
 - **回滚**：`git revert <sha>`；Pages 部署可在仓库设置中回退到上一版本

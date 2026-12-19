@@ -114,6 +114,11 @@ export default function LotteryStage({
       <div class="machine">
         <div class="machine__dome">
           <canvas ref={canvasRef} class="machine__canvas" />
+          {activeHexagram === null ? null : (
+            <p class="machine__hex num">
+              第 {activeHexagram.number} 卦 · {activeHexagram.name}
+            </p>
+          )}
         </div>
         <div class="machine__base">
           <div class="machine__slots">
@@ -135,11 +140,6 @@ export default function LotteryStage({
         </div>
       </div>
 
-      {activeHexagram === null ? null : (
-        <p class="machine-stage__hex num">
-          第 {activeHexagram.number} 卦 · {activeHexagram.name}
-        </p>
-      )}
     </div>
   );
 }
