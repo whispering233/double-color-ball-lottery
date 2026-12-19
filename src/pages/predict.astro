@@ -1,18 +1,20 @@
 ---
-import Base from '../layouts/Base.astro';
-import { latestDraws } from '../lib/draws';
-import { freshSeed } from '../lib/predict/rng';
-import type { RedBlueDraw } from '../lib/predict/strategies/types';
-import PredictApp from '../views/predict/PredictApp.tsx';
-
-// 构建期内联最近 100 期（窗口 30/50/100 够用），「全部」时 island 再按需加载全量数据
-const draws: RedBlueDraw[] = latestDraws.map(({ red, blue }) => ({ red, blue }));
-const seed = freshSeed();
+const rawBase = import.meta.env.BASE_URL;
+const target = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 ---
 
-<Base title="预测" current="predict">
-  <section class="card">
-    <h2>预测实验台</h2>
-    <PredictApp draws={draws} seed={seed} client:load />
-  </section>
-</Base>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <title>跳转到预测</title>
+  </head>
+  <body>
+    <p>正在跳转到预测页…<a href={target}>如果没有自动跳转，请点击这里</a></p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

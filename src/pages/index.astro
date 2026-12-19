@@ -1,24 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import { dataStatusText, latestDraws, manifestInfo } from '../lib/draws';
-import HistoryList from '../views/result/HistoryList';
-import LatestDrawCard from '../views/result/LatestDrawCard';
-import { PAGE_SIZE, latestFirst } from '../views/result/history';
-import '../views/result/ResultPage.css';
+import { latestDraws } from '../lib/draws';
+import PredictionApp from '../views/prediction/PredictionApp';
+import '../views/prediction/prediction.css';
 
-const latest = latestDraws.at(-1);
-const initialRows = latestFirst(latestDraws, PAGE_SIZE);
+const source = latestDraws.at(-1);
+const latest =
+  source === undefined
+    ? null
+    : { issue: source.issue, date: source.date, red: source.red, blue: source.blue };
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const historyHref = `${base}history/`;
 ---
 
-<Base title="开奖" current="predict">
-  <p class="result-status">{dataStatusText()}</p>
-  {latest === undefined ? (
-    <p class="card">暂无开奖数据。</p>
-  ) : (
-    <LatestDrawCard draw={latest} />
-  )}
-  <HistoryList client:idle rows={initialRows} total={manifestInfo.count} />
-  <p class="result-note muted">
-    「—」表示该期源数据未提供对应资金或奖级信息，不代表 0。
-  </p>
+<Base title="预测" current="predict">
+  <PredictionApp client:load latest={latest} historyHref={historyHref} />
 </Base>
