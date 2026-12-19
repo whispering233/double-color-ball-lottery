@@ -19,21 +19,25 @@ export const TIMELINE: readonly TimelineMark[] = [
 ];
 
 export const TIMELINE_TOTAL = 6600;
-export const NOTE_REVEAL_MS = 450;
 export const HEXAGRAM_COUNT = 64;
 export const RING_TURNS = 4;
 export const BAGUA_TURNS = 3;
 
+/** 5 注 × (6 红 + 1 蓝) 矩阵格总数 */
+export const CELL_COUNT = 35;
+export const FIRST_FOUR_ROWS_CELLS = 28;
+
 export interface AnimationState {
   stage: Stage;
-  revealed: number;
+  /** 已填满的矩阵格数（0–35，按行从左到右、从上到下） */
+  filled: number;
 }
 
 export function stateAt(elapsed: number): AnimationState {
-  if (elapsed >= TIMELINE_TOTAL) return { stage: 'done', revealed: 5 };
+  if (elapsed >= TIMELINE_TOTAL) return { stage: 'done', filled: CELL_COUNT };
   const clamped = Math.max(0, elapsed);
   const stage = stageAt(clamped);
-  return { stage, revealed: revealedAt(clamped, stage) };
+  return { stage, filled: filledAt(clamped, stage) };
 }
 
 export function stageAt(elapsed: number): Stage {
@@ -45,16 +49,21 @@ export function stageAt(elapsed: number): Stage {
   return 'done';
 }
 
-function revealedAt(elapsed: number, stage: Stage): number {
+function filledAt(elapsed: number, stage: Stage): number {
   if (elapsed < 2200) return 0;
   if (stage === 'notes') {
-    return Math.min(4, Math.floor((elapsed - 2200) / NOTE_REVEAL_MS) + 1);
+    const step = (4000 - 2200) / FIRST_FOUR_ROWS_CELLS;
+    return Math.min(FIRST_FOUR_ROWS_CELLS, Math.floor((elapsed - 2200) / step) + 1);
   }
-  return 5;
+  if (stage === 'hexagram') {
+    const extra = Math.min(CELL_COUNT - FIRST_FOUR_ROWS_CELLS, Math.floor((elapsed - 4000) / 200) + 1);
+    return FIRST_FOUR_ROWS_CELLS + extra;
+  }
+  return CELL_COUNT;
 }
 
 export function finalState(): AnimationState {
-  return { stage: 'done', revealed: 5 };
+  return { stage: 'done', filled: CELL_COUNT };
 }
 
 export function canTrigger(phase: UiPhase): boolean {

@@ -1,15 +1,12 @@
 import type { RefObject } from 'preact';
 import type { Hexagram } from '../../lib/hexagram';
 import { LATER_HEAVEN_RING } from '../../lib/hexagram';
-import type { PredictionNote } from '../../lib/predictor';
-import { formatBall } from '../result/format';
 import { HEXAGRAM_COUNT } from './timeline';
 import type { UiStage } from './timeline';
 
 interface Props {
   stage: UiStage;
   activeHexagram: Hexagram | null;
-  slotNote: PredictionNote | null;
   ringRef: RefObject<SVGGElement | null>;
   baguaRef: RefObject<SVGGElement | null>;
   canvasRef: RefObject<HTMLCanvasElement | null>;
@@ -42,11 +39,10 @@ function TrigramGlyph({ lines }: { lines: readonly number[] }) {
   );
 }
 
-/** 舞台：后天八卦盘 + 文王卦序 64 卦环 + 摇奖机穹顶（Canvas）与出球槽。纯装饰，aria-hidden */
+/** 舞台：后天八卦盘 + 文王卦序 64 卦环 + 摇奖机穹顶（Canvas）；第 5 注卦名在穹顶中心高亮。纯装饰，aria-hidden */
 export default function LotteryStage({
   stage,
   activeHexagram,
-  slotNote,
   ringRef,
   baguaRef,
   canvasRef,
@@ -55,7 +51,7 @@ export default function LotteryStage({
 
   return (
     <div class="machine-stage" data-stage={stage} aria-hidden="true">
-      <svg class="machine-stage__dial" viewBox="0 0 400 400" focusable="false">
+      <svg class="machine-stage__dial" viewBox="0 0 400 400" focusable="false" aria-hidden="true">
         <circle class="dial__ring" cx={CENTER} cy={CENTER} r="196" />
         <g class="dial__directions">
           {LATER_HEAVEN_RING.map((trigram, index) => {
@@ -66,8 +62,8 @@ export default function LotteryStage({
                 class="dial__direction"
                 x={point.x}
                 y={point.y}
-                text-anchor="middle"
-                dominant-baseline="central"
+                textAnchor="middle"
+                dominantBaseline="central"
               >
                 {trigram.direction}·{trigram.name}
               </text>
@@ -89,11 +85,9 @@ export default function LotteryStage({
             const angle = (index * 360) / HEXAGRAM_COUNT;
             const major = index % 8 === 0;
             const active = activeNumber === number;
-            const className = active
-              ? 'dial__tick dial__tick--active'
-              : major
-                ? 'dial__tick dial__tick--major'
-                : 'dial__tick';
+            let className = 'dial__tick';
+            if (major) className = 'dial__tick dial__tick--major';
+            if (active) className = 'dial__tick dial__tick--active';
             return (
               <g key={number} transform={`rotate(${angle} ${CENTER} ${CENTER})`}>
                 <line
@@ -120,26 +114,7 @@ export default function LotteryStage({
             </p>
           )}
         </div>
-        <div class="machine__base">
-          <div class="machine__slots">
-            {slotNote === null
-              ? Array.from({ length: 7 }, (_, index) => (
-                  <span class="slot-ball slot-ball--empty" key={index} />
-                ))
-              : (
-                  <>
-                    {slotNote.red.map((value) => (
-                      <span class="slot-ball slot-ball--red" key={`red-${value}`}>
-                        {formatBall(value)}
-                      </span>
-                    ))}
-                    <span class="slot-ball slot-ball--blue">{formatBall(slotNote.blue)}</span>
-                  </>
-                )}
-          </div>
-        </div>
       </div>
-
     </div>
   );
 }

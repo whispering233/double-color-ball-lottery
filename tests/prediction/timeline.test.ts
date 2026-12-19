@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CELL_COUNT,
   TIMELINE,
   TIMELINE_TOTAL,
   baguaAngleAt,
@@ -31,25 +32,35 @@ describe('预测动画分镜时间', () => {
     expect(TIMELINE_TOTAL).toBeLessThanOrEqual(7000);
   });
 
-  it('按时间返回阶段与揭示注数', () => {
-    expect(stateAt(0)).toEqual({ stage: 'press', revealed: 0 });
-    expect(stateAt(399)).toEqual({ stage: 'press', revealed: 0 });
+  it('按时间返回阶段与矩阵填充格数', () => {
+    expect(stateAt(0)).toEqual({ stage: 'press', filled: 0 });
+    expect(stateAt(399)).toEqual({ stage: 'press', filled: 0 });
     expect(stageAt(400)).toBe('mixing');
-    expect(stateAt(2199)).toEqual({ stage: 'mixing', revealed: 0 });
-    expect(stateAt(2200)).toEqual({ stage: 'notes', revealed: 1 });
-    expect(stateAt(2650)).toEqual({ stage: 'notes', revealed: 2 });
-    expect(stateAt(3100)).toEqual({ stage: 'notes', revealed: 3 });
-    expect(stateAt(3550)).toEqual({ stage: 'notes', revealed: 4 });
-    expect(stateAt(3999)).toEqual({ stage: 'notes', revealed: 4 });
-    expect(stateAt(4000)).toEqual({ stage: 'hexagram', revealed: 5 });
+    expect(stateAt(2199)).toEqual({ stage: 'mixing', filled: 0 });
+    expect(stateAt(2200)).toEqual({ stage: 'notes', filled: 1 });
+    expect(stateAt(3999)).toEqual({ stage: 'notes', filled: 28 });
+    expect(stateAt(4000)).toEqual({ stage: 'hexagram', filled: 29 });
+    expect(stateAt(4200)).toEqual({ stage: 'hexagram', filled: 30 });
+    expect(stateAt(5200)).toEqual({ stage: 'hexagram', filled: 35 });
     expect(stageAt(6199)).toBe('hexagram');
     expect(stageAt(6200)).toBe('settling');
-    expect(stateAt(6600)).toEqual({ stage: 'done', revealed: 5 });
+    expect(stateAt(6600)).toEqual({ stage: 'done', filled: CELL_COUNT });
   });
 
-  it('跳过与 reduced-motion 的终态与播放完一致', () => {
+  it('矩阵填充格数在整个动画中单调递增并覆盖 0–35', () => {
+    let previous = 0;
+    for (let elapsed = 0; elapsed <= TIMELINE_TOTAL; elapsed += 50) {
+      const { filled } = stateAt(elapsed);
+      expect(filled).toBeGreaterThanOrEqual(previous);
+      expect(filled).toBeLessThanOrEqual(CELL_COUNT);
+      previous = filled;
+    }
+    expect(stateAt(TIMELINE_TOTAL).filled).toBe(CELL_COUNT);
+  });
+
+  it('减少动效的终态与播放完一致', () => {
     expect(finalState()).toEqual(stateAt(TIMELINE_TOTAL));
-    expect(finalState()).toEqual({ stage: 'done', revealed: 5 });
+    expect(finalState()).toEqual({ stage: 'done', filled: CELL_COUNT });
     expect(stateAt(TIMELINE_TOTAL + 5000)).toEqual(finalState());
   });
 

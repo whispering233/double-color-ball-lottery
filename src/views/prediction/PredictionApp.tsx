@@ -1,5 +1,5 @@
 /**
- * 预测入口视图：待机态 → 点击「开始预测」→ 加载/计算 5 注 → 预测动画 → 终态结果与最新一期一行。
+ * 预测入口视图：待机摇奖机 → 点击街机按钮 → 加载/计算 5 注 → 预测动画 → 5×7 矩阵逐个填满。
  * 预测口径见 docs/design/30-predictor.md；分镜见 docs/ui/prototype/README.md。
  */
 
@@ -8,12 +8,14 @@ import type { Hexagram } from '../../lib/hexagram';
 import { generatePredictions } from '../../lib/predictor';
 import type { PredictionNote } from '../../lib/predictor';
 import DrawBalls from '../result/DrawBalls';
+import { formatBall } from '../result/format';
 import LotteryStage from './LotteryStage';
 import { createMachineScene } from './machineScene';
 import type { MachineScene } from './machineScene';
 import { loadAllForPrediction } from './loadDraws';
 import { predictionSummary } from './summary';
 import {
+  CELL_COUNT,
   TIMELINE_TOTAL,
   baguaAngleAt,
   canTrigger,
@@ -35,14 +37,32 @@ interface Props {
   historyHref: string;
 }
 
+interface MatrixCell {
+  value: number;
+  tone: 'red' | 'blue';
+}
+
+const ROWS = 5;
+const COLS = 7;
 const MIXING_START = 400;
 const MIXING_END = 2200;
+
+function matrixRows(notes: PredictionNote[] | null): (MatrixCell | null)[][] {
+  return Array.from({ length: ROWS }, (_, rowIndex) => {
+    const note = notes?.[rowIndex];
+    if (note === undefined) return Array.from({ length: COLS }, () => null);
+    return [
+      ...note.red.map((value) => ({ value, tone: 'red' as const })),
+      { value: note.blue, tone: 'blue' as const },
+    ];
+  });
+}
 
 export default function PredictionApp({ latest, historyHref }: Props) {
   const [phase, setPhase] = useState<UiPhase>('idle');
   const [displayStage, setDisplayStage] = useState<UiStage>('idle');
   const [notes, setNotes] = useState<PredictionNote[] | null>(null);
-  const [revealed, setRevealed] = useState(0);
+  const [filled, setFilled] = useState(0);
   const [error, setError] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const [instant, setInstant] = useState(false);
@@ -57,7 +77,7 @@ export default function PredictionApp({ latest, historyHref }: Props) {
   const inViewRef = useRef(true);
   const runNotesRef = useRef<PredictionNote[] | null>(null);
   const runStageRef = useRef<Stage>('press');
-  const runRevealedRef = useRef(0);
+  const runFilledRef = useRef(0);
   const finalizedRef = useRef(false);
   const ringRef = useRef<SVGGElement | null>(null);
   const baguaRef = useRef<SVGGElement | null>(null);
@@ -66,7 +86,6 @@ export default function PredictionApp({ latest, historyHref }: Props) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const focusAfterSettleRef = useRef(false);
 
   function changePhase(next: UiPhase): void {
     phaseRef.current = next;
@@ -102,8 +121,8 @@ export default function PredictionApp({ latest, historyHref }: Props) {
     }
     runStageRef.current = 'done';
     setDisplayStage('done');
-    runRevealedRef.current = 5;
-    setRevealed(5);
+    runFilledRef.current = CELL_COUNT;
+    setFilled(CELL_COUNT);
     if (current !== null) {
       setNotes(current);
       setAnnouncement(predictionSummary(current));
@@ -134,9 +153,9 @@ export default function PredictionApp({ latest, historyHref }: Props) {
         runStageRef.current = state.stage;
         setDisplayStage(state.stage);
       }
-      if (state.revealed !== runRevealedRef.current) {
-        runRevealedRef.current = state.revealed;
-        setRevealed(state.revealed);
+      if (state.filled !== runFilledRef.current) {
+        runFilledRef.current = state.filled;
+        setFilled(state.filled);
       }
       if (elapsedRef.current >= TIMELINE_TOTAL) {
         finishRun();
@@ -157,14 +176,14 @@ export default function PredictionApp({ latest, historyHref }: Props) {
     finalizedRef.current = false;
     runNotesRef.current = generated;
     runStageRef.current = 'press';
-    runRevealedRef.current = 0;
+    runFilledRef.current = 0;
     elapsedRef.current = 0;
     lastTsRef.current = 0;
     setInstant(false);
     setError('');
     setAnnouncement('');
     setNotes(generated);
-    setRevealed(0);
+    setFilled(0);
     setDisplayStage('press');
     changePhase('running');
     busy.current = true;
@@ -178,8 +197,8 @@ export default function PredictionApp({ latest, historyHref }: Props) {
     elapsedRef.current = TIMELINE_TOTAL;
     setInstant(true);
     setNotes(generated);
-    runRevealedRef.current = 5;
-    setRevealed(5);
+    runFilledRef.current = CELL_COUNT;
+    setFilled(CELL_COUNT);
     runStageRef.current = 'done';
     setDisplayStage('done');
     applyRotors(TIMELINE_TOTAL, generated);
@@ -190,13 +209,6 @@ export default function PredictionApp({ latest, historyHref }: Props) {
     setAnnouncement(predictionSummary(generated));
     busy.current = false;
     changePhase('settled');
-  }
-
-  function skipAnimation(): void {
-    if (phaseRef.current !== 'running') return;
-    setInstant(true);
-    finishRun();
-    focusAfterSettleRef.current = true;
   }
 
   async function runPrediction(): Promise<void> {
@@ -223,13 +235,6 @@ export default function PredictionApp({ latest, historyHref }: Props) {
       changePhase('error');
     }
   }
-
-  useEffect(() => {
-    if (phase === 'settled' && focusAfterSettleRef.current) {
-      focusAfterSettleRef.current = false;
-      buttonRef.current?.focus();
-    }
-  }, [phase]);
 
   useEffect(() => {
     alive.current = true;
@@ -297,24 +302,30 @@ export default function PredictionApp({ latest, historyHref }: Props) {
     [],
   );
 
-  const running = phase === 'running';
   const loading = phase === 'loading';
-  let buttonLabel = '开始预测';
-  if (notes !== null) buttonLabel = '重新摇卦';
-  if (loading) buttonLabel = '正在载入…';
-  if (running) buttonLabel = '摇卦中…';
+  const running = phase === 'running';
+  let actionLabel = '摇奖';
+  if (notes !== null) actionLabel = '重新摇奖';
+  if (loading) actionLabel = '正在载入…';
+  if (running) actionLabel = '摇奖中…';
   const disabled = loading || running;
 
+  const hexagramVisible =
+    displayStage === 'hexagram' || displayStage === 'settling' || displayStage === 'done';
   let activeHexagram: Hexagram | null = null;
-  if (notes !== null && revealed >= 5) {
+  if (notes !== null && hexagramVisible) {
     const fifth = notes[4];
     if (fifth !== undefined && fifth.kind === 'zhouyi') activeHexagram = fifth.hexagram;
   }
-  const slotNote = notes !== null && revealed >= 5 ? (notes[4] ?? null) : null;
-  const visibleNotes = notes === null ? [] : notes.slice(0, revealed);
 
-  let resultsEmpty = '点击「开始预测」生成号码。';
-  if (notes !== null && revealed === 0) resultsEmpty = '摇奖机运转中…';
+  const rows = matrixRows(notes);
+  let srHexagram = '';
+  if (notes !== null && filled >= CELL_COUNT) {
+    const fifth = notes[4];
+    if (fifth !== undefined && fifth.kind === 'zhouyi') {
+      srHexagram = `第 ${fifth.hexagram.number} 卦 ${fifth.hexagram.name}`;
+    }
+  }
 
   return (
     <div
@@ -326,7 +337,6 @@ export default function PredictionApp({ latest, historyHref }: Props) {
         <LotteryStage
           stage={displayStage}
           activeHexagram={activeHexagram}
-          slotNote={slotNote}
           ringRef={ringRef}
           baguaRef={baguaRef}
           canvasRef={canvasRef}
@@ -335,24 +345,22 @@ export default function PredictionApp({ latest, historyHref }: Props) {
         <div class="prediction-controls">
           <button
             type="button"
-            class="predict-button"
+            class="arcade-button"
             ref={buttonRef}
             disabled={disabled}
+            aria-label={actionLabel}
             onClick={() => {
               void runPrediction();
             }}
           >
-            {buttonLabel}
+            <svg class="arcade-button__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect class="arcade-button__base" x="20" y="50" width="24" height="5" />
+              <rect class="arcade-button__plate" x="13" y="56" width="38" height="4" />
+              <rect class="arcade-button__shaft" x="30" y="21" width="4" height="30" />
+              <circle class="arcade-button__knob" cx="32" cy="15" r="9" />
+              <circle class="arcade-button__shine" cx="29" cy="12" r="2.5" />
+            </svg>
           </button>
-          {running ? (
-            <button
-              type="button"
-              class="predict-button predict-button--ghost"
-              onClick={skipAnimation}
-            >
-              跳过动画
-            </button>
-          ) : null}
         </div>
 
         {loading ? (
@@ -365,7 +373,7 @@ export default function PredictionApp({ latest, historyHref }: Props) {
             <p>预测失败：{error === '' ? '请稍后重试' : error}</p>
             <button
               type="button"
-              class="predict-button predict-button--ghost"
+              class="retry-button"
               onClick={() => {
                 void runPrediction();
               }}
@@ -379,27 +387,27 @@ export default function PredictionApp({ latest, historyHref }: Props) {
         </p>
       </section>
 
-      <section class="prediction-results" aria-labelledby="prediction-results-title">
-        <h2 id="prediction-results-title">预测结果</h2>
-        {visibleNotes.length === 0 ? (
-          <p class="prediction-empty card">{resultsEmpty}</p>
-        ) : (
-          <ol class="prediction-notes">
-            {visibleNotes.map((note, index) => (
-              <li class="prediction-note card" key={`${note.kind}-${note.name}`}>
-                <span class="prediction-note__index num">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {note.kind === 'zhouyi' ? (
-                  <span class="sr-only">
-                    第 {note.hexagram.number} 卦 {note.hexagram.name}
+      <section class="prediction-matrix card" aria-label="预测号码矩阵">
+        <ol class="matrix-list">
+          {rows.map((cells, rowIndex) => (
+            <li class="matrix-row" key={rowIndex}>
+              <span class="sr-only">第 {rowIndex + 1} 注 红球</span>
+              {cells.map((cell, colIndex) => {
+                const isFilled = rowIndex * COLS + colIndex < filled && cell !== null;
+                const tone = cell?.tone ?? (colIndex === COLS - 1 ? 'blue' : 'red');
+                const classes = ['matrix-cell', `matrix-cell--${tone}`];
+                if (isFilled) classes.push('matrix-cell--filled');
+                return (
+                  <span class={classes.join(' ')} key={colIndex}>
+                    {isFilled && cell !== null ? formatBall(cell.value) : ''}
                   </span>
-                ) : null}
-                <DrawBalls red={note.red} blue={note.blue} size="compact" />
-              </li>
-            ))}
-          </ol>
-        )}
+                );
+              })}
+              <span class="sr-only">蓝球</span>
+            </li>
+          ))}
+        </ol>
+        <p class="sr-only">{srHexagram}</p>
       </section>
 
       {latest === null ? (

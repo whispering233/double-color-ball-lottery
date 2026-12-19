@@ -142,8 +142,8 @@ a {
 .app-main {
   max-width: var(--reading-max-width);
   margin: 0 auto;
-  padding: var(--spacing-16);
-  padding-bottom: calc(var(--spacing-64) + env(safe-area-inset-bottom));
+  padding: var(--spacing-12) var(--spacing-16);
+  padding-bottom: calc(var(--spacing-32) + env(safe-area-inset-bottom));
 }
 
 .app-main--wide {
