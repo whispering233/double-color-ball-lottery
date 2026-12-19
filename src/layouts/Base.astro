@@ -4,22 +4,26 @@ import '../styles/layout.css';
 
 interface Props {
   title: string;
-  tab: 'index' | 'trends' | 'stats' | 'predict' | 'about';
+  current: 'predict' | 'history' | 'trends' | 'stats' | 'about';
 }
 
-const { title, tab } = Astro.props;
+const { title, current } = Astro.props;
 
 // BASE_URL 由 astro.config 的 base 生成；GitHub Pages 项目站点会带 /<repo>/ 前缀
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
-const tabs = [
-  { key: 'index', href: base, label: '开奖' },
-  { key: 'trends', href: `${base}trends/`, label: '走势' },
-  { key: 'stats', href: `${base}stats/`, label: '统计' },
-  { key: 'predict', href: `${base}predict/`, label: '预测' },
-  { key: 'about', href: `${base}about/`, label: '关于' },
+const pages = [
+  { key: 'predict', label: '预测', href: base },
+  { key: 'history', label: '历史开奖', href: `${base}history/` },
+  { key: 'trends', label: '走势', href: `${base}trends/` },
+  { key: 'stats', label: '统计', href: `${base}stats/` },
+  { key: 'about', label: '关于', href: `${base}about/` },
 ] as const;
+
+const home = pages[0];
+const currentPage = pages.find((item) => item.key === current) ?? home;
+const menuItems = pages.filter((item) => item.key !== 'predict');
 ---
 
 <!doctype html>
@@ -30,29 +34,98 @@ const tabs = [
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <meta name="description" content="双色球历史数据、统计与预测实验" />
     <title>{title} · 双色球数据站</title>
   </head>
   <body>
     <header class="app-header">
-      <h1>{title}</h1>
+      <nav class="breadcrumb" aria-label="面包屑" data-breadcrumb>
+        <ol class="breadcrumb__list">
+          {
+            current === 'predict' ? (
+              <li class="breadcrumb__item">
+                <a class="breadcrumb__link" href={home.href} aria-current="page">
+                  {home.label}
+                </a>
+              </li>
+            ) : (
+              <>
+                <li class="breadcrumb__item">
+                  <a class="breadcrumb__link" href={home.href}>
+                    {home.label}
+                  </a>
+                </li>
+                <li class="breadcrumb__item">
+                  <span class="breadcrumb__current" aria-current="page">
+                    {currentPage.label}
+                  </span>
+                </li>
+              </>
+            )
+          }
+        </ol>
+        <button
+          type="button"
+          class="breadcrumb__toggle"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          data-menu-toggle
+        >
+          更多 ▾
+        </button>
+        <ul id="site-menu" class="site-menu" data-menu hidden>
+          {
+            menuItems.map((item) => (
+              <li>
+                <a
+                  class={
+                    item.key === current
+                      ? 'site-menu__link site-menu__link--current'
+                      : 'site-menu__link'
+                  }
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </header>
-    <main class="app-main">
+    <main class:list={['app-main', { 'app-main--wide': current === 'predict' }]}>
+      <h1 class="app-title">{title}</h1>
       <slot />
     </main>
-    <nav class="tabbar" aria-label="主导航">
-      {
-        tabs.map((t) => (
-          <a
-            href={t.href}
-            class={t.key === tab ? 'tab tab--active' : 'tab'}
-            aria-current={t.key === tab ? 'page' : undefined}
-          >
-            {t.label}
-          </a>
-        ))
-      }
-    </nav>
+    <script>
+      const nav = document.querySelector<HTMLElement>('[data-breadcrumb]');
+      const toggle = nav?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const menu = nav?.querySelector<HTMLElement>('[data-menu]');
+
+      const setOpen = (open: boolean): void => {
+        if (menu == null || toggle == null) return;
+        menu.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+
+      toggle?.addEventListener('click', () => {
+        if (menu == null) return;
+        setOpen(menu.hidden);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu != null && !menu.hidden) {
+          setOpen(false);
+          toggle?.focus();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (menu == null || menu.hidden || nav == null) return;
+        const target = event.target;
+        if (target instanceof Node && !nav.contains(target)) setOpen(false);
+      });
+    </script>
   </body>
 </html>

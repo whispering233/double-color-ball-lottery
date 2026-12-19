@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { dataStatusText, latestDraws, manifestInfo } from '../lib/draws';
+import HistoryList from '../views/result/HistoryList';
+import LatestDrawCard from '../views/result/LatestDrawCard';
+import { PAGE_SIZE, latestFirst } from '../views/result/history';
+import '../views/result/ResultPage.css';
+
+const latest = latestDraws.at(-1);
+const initialRows = latestFirst(latestDraws, PAGE_SIZE);
+---
+
+<Base title="历史开奖" current="history">
+  <p class="result-status">{dataStatusText()}</p>
+  {latest === undefined ? (
+    <p class="card">暂无开奖数据。</p>
+  ) : (
+    <LatestDrawCard draw={latest} />
+  )}
+  <HistoryList client:idle rows={initialRows} total={manifestInfo.count} />
+  <p class="result-note muted">
+    「—」表示该期源数据未提供对应资金或奖级信息，不代表 0。
+  </p>
+</Base>

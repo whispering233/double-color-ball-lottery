@@ -10,7 +10,7 @@ const latest = latestDraws.at(-1);
 const initialRows = latestFirst(latestDraws, PAGE_SIZE);
 ---
 
-<Base title="开奖" tab="index">
+<Base title="开奖" current="predict">
   <p class="result-status">{dataStatusText()}</p>
   {latest === undefined ? (
     <p class="card">暂无开奖数据。</p>

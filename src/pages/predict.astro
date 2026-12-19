@@ -10,7 +10,7 @@ const draws: RedBlueDraw[] = latestDraws.map(({ red, blue }) => ({ red, blue }))
 const seed = freshSeed();
 ---
 
-<Base title="预测" tab="predict">
+<Base title="预测" current="predict">
   <section class="card">
     <h2>预测实验台</h2>
     <PredictApp draws={draws} seed={seed} client:load />

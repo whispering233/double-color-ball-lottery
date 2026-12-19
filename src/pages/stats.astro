@@ -16,7 +16,7 @@ const draws: StatsDraw[] = latestDraws.map(({ issue, red, blue, sales, pool, par
 }));
 ---
 
-<Base title="统计" tab="stats">
+<Base title="统计" current="stats">
   <section class="card">
     <h2>统计图表</h2>
     <StatsApp draws={draws} client:load />

@@ -1,62 +1,112 @@
-/* 设计 token：颜色、间距、字号、圆角、层级。
-   仅此文件定义具体色值，其余样式一律引用变量。 */
+/* 设计 token：赛博中华风深色主题（dark-only）。
+   具体色值、字号、间距、发光与层级只在此文件定义；组件样式一律引用变量。 */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eef0f4;
-  --fg: #16181d;
-  --fg-muted: #5b6270;
-  --border: #dfe3ea;
-  --accent: #1f5fbf;
-  --accent-fg: #ffffff;
+  /* 赛博中华色板 */
+  --color-vermilion: #d4553a;
+  --color-gold: #c9a227;
+  --color-near-black: #0a0a0a;
+  --color-text: #f5f0e1;
+  --color-text-muted: rgba(245, 240, 225, 0.62);
+  --color-neon-cyan: #00d4ff;
+  --color-neon-violet: #a020f0;
+  --color-pale-violet: #9f9aff;
 
-  /* 双色球球色：红球与蓝球，附带文字对比色 */
-  --ball-red: #d1343a;
-  --ball-red-fg: #ffffff;
-  --ball-blue: #1f5fbf;
-  --ball-blue-fg: #ffffff;
+  /* 表面与边框 */
+  --surface-near-black: #0a0a0a;
+  --surface-panel: rgba(212, 85, 58, 0.06);
+  --surface-gold-frame: rgba(201, 162, 39, 0.12);
+  --color-panel: var(--surface-panel);
+  --color-gold-frame: var(--surface-gold-frame);
+  --color-border: rgba(201, 162, 39, 0.45);
+  --color-border-strong: rgba(201, 162, 39, 0.7);
+  --color-divider: rgba(201, 162, 39, 0.15);
+  --color-scan-band: rgba(0, 212, 255, 0.25);
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  /* 双色球球体与文字对比色 */
+  --color-ball-red: #d4553a;
+  --color-ball-red-fg: #0a0a0a;
+  --color-ball-blue: #00d4ff;
+  --color-ball-blue-fg: #0a0a0a;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* 字体：系统回退，无 webfont */
+  --font-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Courier New", monospace;
+
+  /* 字号（移动端） */
+  --text-display: 2.125rem;
+  --text-heading: 1.625rem;
+  --text-subheading: 1.25rem;
+  --text-body-lg: 1.25rem;
+  --text-body: 1rem;
+  --text-label: 0.8125rem;
+  --text-data: 0.8125rem;
+
+  /* 间距（4px 基准） */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+
+  /* 布局与圆角 */
+  --page-max-width: 1280px;
+  --reading-max-width: 960px;
+  --radius-cards: 0px;
+  --radius-buttons: 0px;
+  --radius-inputs: 0px;
+
+  /* 发光与层级 */
+  --glow-dual: 0 0 16px rgba(0, 212, 255, 0.45), 0 0 40px rgba(160, 32, 240, 0.3);
+  --glow-amplified: 0 0 24px rgba(0, 212, 255, 0.65), 0 0 64px rgba(160, 32, 240, 0.45);
+  --gold-rim: inset 0 0 0 1px rgba(201, 162, 39, 0.6);
+  --glow-vermilion: 0 0 20px rgba(212, 85, 58, 0.4);
+  --z-header: 10;
+  --z-menu: 30;
+
+  /* 动效时长 */
+  --motion-fast: 180ms;
+  --motion-base: 240ms;
+  --motion-scan: 400ms;
+
+  /* 旧 token 别名：T18 迁移完成后删除 */
+  --bg: var(--color-near-black);
+  --surface: var(--surface-panel);
+  --surface-2: var(--surface-gold-frame);
+  --fg: var(--color-text);
+  --fg-muted: var(--color-text-muted);
+  --border: var(--color-border);
+  --accent: var(--color-neon-cyan);
+  --accent-fg: var(--color-near-black);
+  --ball-red: var(--color-ball-red);
+  --ball-red-fg: var(--color-ball-red-fg);
+  --ball-blue: var(--color-ball-blue);
+  --ball-blue-fg: var(--color-ball-blue-fg);
+  --space-1: var(--spacing-4);
+  --space-2: var(--spacing-8);
+  --space-3: var(--spacing-12);
+  --space-4: var(--spacing-16);
+  --space-5: var(--spacing-24);
+  --space-6: var(--spacing-32);
+  --radius-sm: 0px;
+  --radius-md: 0px;
   --radius-pill: 999px;
-
-  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC",
-    "Microsoft YaHei", sans-serif;
-  --font-num: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
-
+  --font-sans: var(--font-serif);
+  --font-num: var(--font-mono);
   --text-sm: 0.8125rem;
   --text-base: 0.9375rem;
   --text-lg: 1.0625rem;
-
-  --tabbar-h: 56px;
-  --z-header: 10;
-  --z-tabbar: 20;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --bg: #101318;
-    --surface: #191d24;
-    --surface-2: #232830;
-    --fg: #e8eaee;
-    --fg-muted: #9aa3b2;
-    --border: #2f3540;
-    --accent: #6ea8ff;
-    --accent-fg: #0d1116;
-
-    --ball-red: #e05a5f;
-    --ball-red-fg: #1a0c0d;
-    --ball-blue: #6ea8ff;
-    --ball-blue-fg: #0d1116;
+    --text-display: 2.875rem;
+    --text-heading: 2.125rem;
+    --text-subheading: 1.625rem;
   }
 }
