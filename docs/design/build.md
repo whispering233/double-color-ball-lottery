@@ -16,8 +16,7 @@
 | `pnpm dev` | 本地开发服务器 |
 | `pnpm build` | 产出静态站点到 `dist/` |
 | `pnpm preview` | 预览构建产物 |
-| `pnpm test` | 单元测试（指标、回测、归一化） |
-| `pnpm lint` | 代码与文档静态检查 |
+| `pnpm test` | 单元测试（指标、预测算法、卦象数据、动画计划） |
 | `pnpm data:update` | 增量抓取（第 1 页，最近 20 期）并校验合并 |
 | `pnpm data:rebuild` | 全量回填 177 页并校验合并 |
 

@@ -21,12 +21,7 @@
 - **候选：图表交互升级（ECharts 子集）** — 价值：双指缩放、跨图 axisPointer 联动；来源：`research/30-cf-stack-and-charts.md`
 - **候选：分享卡片** — 价值：把某期或某注号码导出为图片；来源：`design/00-master-design.md` 非目标
 - **候选：PWA 离线** — 价值：弱网下打开即用；来源：`research/20-reference-projects.md`
-
-## 预测
-
-- **候选：预测归档与长期命中记录** — 价值：用真实时间线复核策略，而非只靠回测；来源：`design/30-predictor.md` 不做项
-- **候选：策略参数化（平滑项 α、EWMA 半衰期可调）** — 价值：把“实验台”做得更可玩；来源：`design/30-predictor.md`
-- **候选：随机基线置信带可视化** — 价值：直接画出 3σ 区间，让“不可区分”肉眼可见；来源：`design/30-predictor.md` 判定阈值
+- **候选：预测动画音效** — 价值：Web Audio 合成街机音效，默认静音、用户可开启；来源：`ui/DESIGN.md`
 
 ## 工程
 

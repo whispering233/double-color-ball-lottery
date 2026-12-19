@@ -14,15 +14,22 @@
 
 | 文档 | 内容 |
 | :--- | :--- |
-| [design/00-master-design.md](design/00-master-design.md) | 产品定位、视图清单、范围与非目标、总体验收 |
-| [design/architecture.md](design/architecture.md) | 技术栈、目录结构、数据流、平台无关约束、体积预算 |
+| [design/00-master-design.md](design/00-master-design.md) | 产品定位、视图与导航、范围与非目标、总体验收 |
+| [design/architecture.md](design/architecture.md) | 技术栈、模块职责、数据流、平台无关约束、体积预算 |
 | [design/10-data-pipeline.md](design/10-data-pipeline.md) | 抓取、归一化、合并、校验、产物与失败策略 |
-| [design/20-frontend.md](design/20-frontend.md) | 五个视图、指标口径、走势网格、图表清单、移动端 |
-| [design/30-predictor.md](design/30-predictor.md) | 五个策略定义、种子复现、回测协议、概率表 |
+| [design/20-frontend.md](design/20-frontend.md) | 预测入口与其余视图、面包屑导航、预测动画、指标口径、移动端与可访问性 |
+| [design/30-predictor.md](design/30-predictor.md) | 五注预测规则（4 注时段频率 + 1 注周易卦数）、卦象映射与随机性 |
 | [design/build.md](design/build.md) | 本地开发、构建、部署（GitHub Pages 先行，Cloudflare 远期） |
-| [design/test.md](design/test.md) | 指标单测、回测确定性、数据校验、页面手测清单 |
+| [design/test.md](design/test.md) | 指标/预测/卦象/动画计划单测、数据校验、性能预算、页面手测清单 |
 | [design/backlog.md](design/backlog.md) | 候选开发项（不进当前排期） |
 | [design/tasks.md](design/tasks.md) | 当前批次任务卡片 |
+
+## UI
+
+| 文档 | 内容 |
+| :--- | :--- |
+| [ui/DESIGN.md](ui/DESIGN.md) | 赛博中华风视觉规范：颜色、字体、间距、组件、动效与可访问性 |
+| [ui/prototype/README.md](ui/prototype/README.md) | 低保真线框、预测动画分镜与状态机说明 |
 
 ## 数据模型
 
@@ -39,5 +46,4 @@
 
 ## 缺省说明
 
-- `docs/ui/` 暂不建立：本项目无独立视觉规范需求，样式规范在 `design/20-frontend.md` 内约定。
 - `docs/design/config.md` 暂不建立：本项目无运行时配置，构建期变量记录在 `design/build.md`。
