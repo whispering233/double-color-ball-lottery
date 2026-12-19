@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import {
+  TIMELINE,
+  TIMELINE_TOTAL,
+  baguaAngleAt,
+  canTrigger,
+  finalState,
+  hexagramAngleAt,
+  rotationProgress,
+  stageAt,
+  stateAt,
+} from '../../src/views/prediction/timeline';
+
+describe('预测动画分镜时间', () => {
+  it('阶段顺序连续且总时长在 5–7 秒内', () => {
+    expect(TIMELINE.map((mark) => mark.stage)).toEqual([
+      'press',
+      'mixing',
+      'notes',
+      'hexagram',
+      'settling',
+    ]);
+    let cursor = 0;
+    for (const mark of TIMELINE) {
+      expect(mark.start).toBe(cursor);
+      expect(mark.end).toBeGreaterThan(mark.start);
+      cursor = mark.end;
+    }
+    expect(TIMELINE_TOTAL).toBe(cursor);
+    expect(TIMELINE_TOTAL).toBeGreaterThanOrEqual(5000);
+    expect(TIMELINE_TOTAL).toBeLessThanOrEqual(7000);
+  });
+
+  it('按时间返回阶段与揭示注数', () => {
+    expect(stateAt(0)).toEqual({ stage: 'press', revealed: 0 });
+    expect(stateAt(399)).toEqual({ stage: 'press', revealed: 0 });
+    expect(stageAt(400)).toBe('mixing');
+    expect(stateAt(2199)).toEqual({ stage: 'mixing', revealed: 0 });
+    expect(stateAt(2200)).toEqual({ stage: 'notes', revealed: 1 });
+    expect(stateAt(2650)).toEqual({ stage: 'notes', revealed: 2 });
+    expect(stateAt(3100)).toEqual({ stage: 'notes', revealed: 3 });
+    expect(stateAt(3550)).toEqual({ stage: 'notes', revealed: 4 });
+    expect(stateAt(3999)).toEqual({ stage: 'notes', revealed: 4 });
+    expect(stateAt(4000)).toEqual({ stage: 'hexagram', revealed: 5 });
+    expect(stageAt(6199)).toBe('hexagram');
+    expect(stageAt(6200)).toBe('settling');
+    expect(stateAt(6600)).toEqual({ stage: 'done', revealed: 5 });
+  });
+
+  it('跳过与 reduced-motion 的终态与播放完一致', () => {
+    expect(finalState()).toEqual(stateAt(TIMELINE_TOTAL));
+    expect(finalState()).toEqual({ stage: 'done', revealed: 5 });
+    expect(stateAt(TIMELINE_TOTAL + 5000)).toEqual(finalState());
+  });
+
+  it('状态机只在空闲/已定格/错误时允许触发', () => {
+    expect(canTrigger('idle')).toBe(true);
+    expect(canTrigger('settled')).toBe(true);
+    expect(canTrigger('error')).toBe(true);
+    expect(canTrigger('loading')).toBe(false);
+    expect(canTrigger('running')).toBe(false);
+  });
+});
+
+describe('八卦盘与 64 卦环旋转', () => {
+  it('转动进度从 0 单调增到 1', () => {
+    expect(rotationProgress(0)).toBe(0);
+    expect(rotationProgress(400)).toBe(0);
+    let previous = 0;
+    for (let elapsed = 400; elapsed <= TIMELINE_TOTAL; elapsed += 100) {
+      const value = rotationProgress(elapsed);
+      expect(value).toBeGreaterThanOrEqual(previous);
+      previous = value;
+    }
+    expect(rotationProgress(TIMELINE_TOTAL)).toBe(1);
+  });
+
+  it('八卦盘终态回到 0°（后天方位复原）', () => {
+    expect(baguaAngleAt(0)).toBe(0);
+    expect(baguaAngleAt(TIMELINE_TOTAL) % 360).toBe(0);
+  });
+
+  it('64 卦环终态把第 x 卦刻度停在正上方', () => {
+    for (const x of [1, 2, 33, 64]) {
+      const angle = hexagramAngleAt(TIMELINE_TOTAL, x);
+      const step = 360 / 64;
+      expect(angle % 360).toBeCloseTo((360 - ((x - 1) * step) % 360) % 360, 5);
+    }
+    expect(hexagramAngleAt(TIMELINE_TOTAL, 1) % 360).toBe(0);
+    expect(hexagramAngleAt(TIMELINE_TOTAL, 64) % 360).toBeCloseTo(360 - (63 * 360) / 64, 5);
+  });
+});
