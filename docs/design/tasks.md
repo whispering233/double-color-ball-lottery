@@ -2,7 +2,7 @@
 
 规则：卡片完成并验证通过后立即删除，并修复其它卡片中指向它的依赖引用。编号只在本批次有效。
 
-并行约束：`改动范围` 无交集且依赖全部完成才可并行；`src/styles/` 共享样式层只由 T15 与 T18（T18 仅删除旧 token 别名）改，其余卡片把样式放在各自视图目录内。`data/draws.json` 的变化不随本批次任务提交。
+并行约束：`改动范围` 无交集且依赖全部完成才可并行；共享样式层 `src/styles/tokens.css` 的旧 token 别名只由 T18 删除，其余卡片把样式放在各自视图目录内。`data/draws.json` 的变化不随本批次任务提交。
 
 ## T12 部署与更新链路
 
@@ -16,23 +16,11 @@
 - **回滚**：`git revert <sha>`；Pages 部署可在仓库设置中回退到上一版本
 - **参考**：`docs/design/build.md`
 
-### T15 视觉基线与全局壳层
-
-- **目标**：全站切换为赛博中华深色 token（dark-only、系统字体）；顶部面包屑展开菜单替代底部 tab；新增 `/history` 承接原 `/` 开奖内容；五个页面接入新壳层且构建通过（旧视图视觉迁移留给 T18）。
-- **改动范围**：`src/styles/**`、`src/layouts/**`、`src/pages/history.astro`、`src/pages/{index,trends,stats,predict,about}.astro`（仅同步壳层调用与新增 history 页）。不改 `src/views/**`。
-- **依赖**：无
-- **验收**：
-  1. `pnpm build` 通过，`dist/history/index.html` 含最新一期完整信息与历史列表；`/`、`/trends`、`/stats`、`/about` 接入新壳层；旧视图在深色 token 下仍可见（保留旧 token 别名映射）。
-  2. 底部 tab 已移除；面包屑「更多」为独立 `<button>`，键盘 Enter/Space 展开、Escape/点击外部关闭，菜单可到达 `/history`、`/trends`、`/stats`、`/about`；`/` 上面包屑只呈现单个「预测」（`aria-current="page"`）。
-  3. 无 `prefers-color-scheme` 浅色主题分支、根元素 `color-scheme: dark`、无 webfont；`BASE_PATH=/repo/` 构建下面包屑链接与静态资源均带前缀；375 px 无整页横向溢出。
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：`docs/design/20-frontend.md`「全局框架」、`docs/ui/DESIGN.md`「Breadcrumb Disclosure」、`docs/ui/prototype/README.md`「面包屑展开（任意页面）」
-
 ### T16 预测入口页与旧预测清理
 
 - **目标**：`/` 改为预测入口（无动画版：待机态 → 点击 → 加载/计算 → 展示 5 注含第 5 注卦象 → 最新一期一行）；删除旧五策略/回测/旧预测视图与测试；`/predict` 输出静态跳转页到 `/`。
 - **改动范围**：`src/pages/index.astro`、`src/pages/predict.astro`（改为跳转页）、`src/views/prediction/**`、`src/lib/predict/**`（删除）、`src/views/predict/**`（删除）、`tests/predict/**`（删除）、`tests/prediction/**`（新增）。不改 `src/styles/**`。
-- **依赖**：T15（视觉基线与全局壳层）
+- **依赖**：无
 - **验收**：
   1. `pnpm build` 通过；`/` 首屏为待机态（不自动出号、不预生成结果）；点击「开始预测」（必要时加载全量数据）后展示 5 注：注名依次为全时段/近75%/近50%/近25%/周易卦数，号码合法，第 5 注显示文王卦序卦名与 6 爻；最下方紧凑展示最新一期开奖并链接 `/history`。
   2. 数据加载失败显示错误与重试且不生成结果；重复点击被忽略；`pnpm test` 全绿且旧预测/回测/seed/旧查询串相关测试与源码不再存在。
@@ -56,7 +44,7 @@
 
 - **目标**：走势、统计、关于、历史开奖（含球体/列表/奖级组件）迁移到赛博中华深色 token 与零圆角/霓虹组件语言；移除统计页主题监听；删除旧 token 临时别名，全站样式仅引用新 token；功能与既有测试不变。
 - **改动范围**：`src/views/result/**`、`src/views/grid/**`、`src/views/charts/**`、`src/views/about/**`、`src/styles/tokens.css`（仅删除旧 token 别名）。不改 `src/pages/**`、`src/layouts/**`、`src/lib/**`。
-- **依赖**：T15（视觉基线与全局壳层）
+- **依赖**：无
 - **验收**：
   1. `pnpm test` 全绿（指标、图表模型、网格、格式化用例不变）；`pnpm build` 通过；五个视图在 375 px 下无整页横向溢出，走势网格自身滚动与 sticky 正常。
   2. 手测清单（`test.md` 第 1–2、8–11 条）通过：历史开奖缺失资金显示「—」与展开奖级明细；走势窗口 30/50/100 与读屏摘要；统计 5 图 2 表含等价表格与 `role="img"`/`aria-label`、资金走势仅用 `partial === false` 期次、起点 2005001；关于页数据与 `meta` 一致。
