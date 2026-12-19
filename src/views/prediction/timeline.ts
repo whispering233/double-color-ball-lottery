@@ -14,11 +14,11 @@ export const TIMELINE: readonly TimelineMark[] = [
   { stage: 'press', start: 0, end: 400 },
   { stage: 'mixing', start: 400, end: 2200 },
   { stage: 'notes', start: 2200, end: 4000 },
-  { stage: 'hexagram', start: 4000, end: 6200 },
-  { stage: 'settling', start: 6200, end: 6600 },
+  { stage: 'hexagram', start: 4000, end: 5800 },
+  { stage: 'settling', start: 5800, end: 6200 },
 ];
 
-export const TIMELINE_TOTAL = 6600;
+export const TIMELINE_TOTAL = 6200;
 export const HEXAGRAM_COUNT = 64;
 export const RING_TURNS = 4;
 export const BAGUA_TURNS = 3;
@@ -56,7 +56,8 @@ function filledAt(elapsed: number, stage: Stage): number {
     return Math.min(FIRST_FOUR_ROWS_CELLS, Math.floor((elapsed - 2200) / step) + 1);
   }
   if (stage === 'hexagram') {
-    const extra = Math.min(CELL_COUNT - FIRST_FOUR_ROWS_CELLS, Math.floor((elapsed - 4000) / 200) + 1);
+    if (elapsed < 4600) return FIRST_FOUR_ROWS_CELLS;
+    const extra = Math.min(6, Math.floor((elapsed - 4600) / 200) + 1);
     return FIRST_FOUR_ROWS_CELLS + extra;
   }
   return CELL_COUNT;
@@ -81,8 +82,8 @@ export function rotationProgress(elapsed: number): number {
     const p = (elapsed - 2200) / 1800;
     return 0.25 + 0.4 * p;
   }
-  if (elapsed < 6200) {
-    const p = (elapsed - 4000) / 2200;
+  if (elapsed < 5800) {
+    const p = (elapsed - 4000) / 1800;
     const eased = 1 - (1 - p) ** 3;
     return 0.65 + 0.35 * eased;
   }

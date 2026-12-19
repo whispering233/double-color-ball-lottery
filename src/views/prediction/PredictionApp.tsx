@@ -33,6 +33,7 @@ const ROWS = 5;
 const COLS = 7;
 const MIXING_START = 400;
 const MIXING_END = 2200;
+const BALLS_FREEZE_AT = 3000;
 
 function matrixRows(notes: PredictionNote[] | null): (MatrixCell | null)[][] {
   return Array.from({ length: ROWS }, (_, rowIndex) => {
@@ -129,7 +130,7 @@ export default function PredictionApp() {
     if (!pausedRef.current) {
       elapsedRef.current = Math.min(elapsedRef.current + dt, TIMELINE_TOTAL);
       const mixing = elapsedRef.current >= MIXING_START && elapsedRef.current < MIXING_END;
-      if (sceneRef.current !== null) {
+      if (sceneRef.current !== null && elapsedRef.current < BALLS_FREEZE_AT) {
         sceneRef.current.frame(dt, mixing);
         sceneRef.current.draw();
       }

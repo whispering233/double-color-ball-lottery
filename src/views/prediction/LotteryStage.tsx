@@ -13,13 +13,6 @@ interface Props {
 }
 
 const CENTER = 200;
-const DIRECTION_RADIUS = 190;
-
-function polar(angleDeg: number, radius: number): { x: number; y: number } {
-  const rad = ((angleDeg - 90) * Math.PI) / 180;
-  return { x: CENTER + Math.cos(rad) * radius, y: CENTER + Math.sin(rad) * radius };
-}
-
 function TrigramGlyph({ lines }: { lines: readonly number[] }) {
   return (
     <>
@@ -53,23 +46,6 @@ export default function LotteryStage({
     <div class="machine-stage" data-stage={stage} aria-hidden="true">
       <svg class="machine-stage__dial" viewBox="0 0 400 400" focusable="false" aria-hidden="true">
         <circle class="dial__ring" cx={CENTER} cy={CENTER} r="196" />
-        <g class="dial__directions">
-          {LATER_HEAVEN_RING.map((trigram, index) => {
-            const point = polar(index * 45, DIRECTION_RADIUS);
-            return (
-              <text
-                key={trigram.name}
-                class="dial__direction"
-                x={point.x}
-                y={point.y}
-                textAnchor="middle"
-                dominantBaseline="central"
-              >
-                {trigram.direction}·{trigram.name}
-              </text>
-            );
-          })}
-        </g>
         <g ref={baguaRef} class="dial__bagua">
           {LATER_HEAVEN_RING.map((trigram, index) => (
             <g key={trigram.name} transform={`rotate(${index * 45} ${CENTER} ${CENTER})`}>

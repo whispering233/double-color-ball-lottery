@@ -39,12 +39,17 @@ describe('预测动画分镜时间', () => {
     expect(stateAt(2199)).toEqual({ stage: 'mixing', filled: 0 });
     expect(stateAt(2200)).toEqual({ stage: 'notes', filled: 1 });
     expect(stateAt(3999)).toEqual({ stage: 'notes', filled: 28 });
-    expect(stateAt(4000)).toEqual({ stage: 'hexagram', filled: 29 });
-    expect(stateAt(4200)).toEqual({ stage: 'hexagram', filled: 30 });
-    expect(stateAt(5200)).toEqual({ stage: 'hexagram', filled: 35 });
-    expect(stageAt(6199)).toBe('hexagram');
-    expect(stageAt(6200)).toBe('settling');
-    expect(stateAt(6600)).toEqual({ stage: 'done', filled: CELL_COUNT });
+    expect(stateAt(4000)).toEqual({ stage: 'hexagram', filled: 28 });
+    expect(stateAt(4599)).toEqual({ stage: 'hexagram', filled: 28 });
+    expect(stateAt(4600)).toEqual({ stage: 'hexagram', filled: 29 });
+    expect(stateAt(4800)).toEqual({ stage: 'hexagram', filled: 30 });
+    expect(stateAt(5600)).toEqual({ stage: 'hexagram', filled: 34 });
+    expect(stateAt(5799)).toEqual({ stage: 'hexagram', filled: 34 });
+    expect(stateAt(5800)).toEqual({ stage: 'settling', filled: 35 });
+    expect(stageAt(5799)).toBe('hexagram');
+    expect(stageAt(5800)).toBe('settling');
+    expect(stageAt(6199)).toBe('settling');
+    expect(stateAt(6200)).toEqual({ stage: 'done', filled: 35 });
   });
 
   it('矩阵填充格数在整个动画中单调递增并覆盖 0–35', () => {
